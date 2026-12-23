@@ -911,6 +911,1313 @@ label {
 .tools button {
   flex-shrink: 0;
 }
+
+/* A compact reading column. The second column is reserved for the selected source. */
+:root {
+  --paper: #fffefb;
+  --base: #fffefb;
+  --ink: #142f35;
+  --body: #243f45;
+  --muted: #466168;
+  --green: #006657;
+  --dark: #005b4d;
+  --wash: #f2f7f5;
+  --mint: #e1f2ed;
+  --line: #cddbd7;
+  --rule: #7e9893;
+  --ochre: #81500f;
+  --serif: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+}
+html[data-theme='dark'] {
+  --paper: #142126;
+  --base: #142126;
+  --body: #dbeceb;
+  --ink: #ecf5f1;
+  --green: #7be0c4;
+  --dark: #94edd0;
+  --mint: #1a3936;
+  --wash: #1d3035;
+  --line: #365056;
+  --rule: #809e9e;
+  --muted: #b5ccce;
+  --ochre: #f5cc8f;
+}
+body,
+main,
+.hero {
+  background: var(--paper);
+}
+body {
+  font-size: 16px;
+  line-height: 1.55;
+}
+button,
+a,
+input,
+select {
+  min-height: 44px;
+}
+button {
+  font-weight: 600;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.55;
+}
+#header,
+.hero,
+.wrap,
+#filters {
+  min-width: 0;
+}
+#header {
+  position: static;
+}
+.wrap {
+  width: min(960px, 92%);
+}
+body:has(.readingOpen) .wrap,
+#header .wrap {
+  width: min(1150px, 92%);
+}
+.top {
+  min-height: 64px;
+  padding-block: 6px;
+  gap: 15px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-size: 21px;
+}
+.brand svg {
+  width: 30px;
+}
+.top nav {
+  display: flex;
+  margin-right: auto;
+  margin-left: 20px;
+  width: auto;
+  overflow: visible;
+  gap: 22px;
+  flex-wrap: nowrap;
+}
+.top nav button.active {
+  color: var(--green);
+  border-bottom: 2px solid var(--green);
+}
+.actions button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.themeButton {
+  font-size: 22px;
+}
+.mobileMenu {
+  display: none;
+}
+.hero > .wrap {
+  display: grid;
+  grid-template-columns: minmax(195px, 29%) 1fr;
+  gap: 14px;
+  padding: 24px 0 0;
+}
+.hero {
+  overflow: visible;
+}
+.searchHead,
+#searchModes,
+#search {
+  width: 100%;
+  margin: 0;
+}
+#catalogNote,
+#terrain,
+.searchHead h1,
+#guides,
+#filters {
+  display: none;
+}
+#searchModes .fieldButton {
+  background: var(--mint);
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  color: var(--green);
+  justify-content: start;
+  font-size: 15px;
+  gap: 10px;
+}
+.fieldButton span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.fieldButton svg:last-child {
+  margin-left: auto;
+}
+#search {
+  height: 50px;
+  padding: 3px 5px 3px 13px;
+  gap: 9px;
+  background: var(--paper);
+}
+#search .primary {
+  padding: 6px 20px;
+  min-height: 40px;
+}
+#search:focus-within {
+  outline: 2px solid var(--green);
+}
+#search input {
+  background: transparent;
+  min-height: 40px;
+  padding: 4px;
+}
+#q::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+#discussion-home {
+  padding: 5px 0 0;
+}
+.summary,
+.summary > div,
+.conditions,
+.studentBar,
+.resultTitle,
+.entryActions,
+.badges,
+.byline,
+.proofLinks,
+.chipSet,
+.bands {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+}
+.summary,
+.conditions,
+.studentBar,
+.byline {
+  justify-content: space-between;
+}
+.summary,
+.conditions,
+.dim,
+.stripNote,
+.matched {
+  font-size: 14px;
+  color: var(--muted);
+}
+.summary > div {
+  gap: 3px;
+}
+.summary .allPapers {
+  margin-left: 13px;
+}
+.allPapers[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.conditions {
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+.conditions button {
+  flex: none;
+}
+.studentBar {
+  background: var(--mint);
+  padding: 0 10px;
+  font-size: 14px;
+}
+.studentBar button {
+  min-width: 44px;
+}
+.studentBar b {
+  margin-right: auto;
+}
+.advanced {
+  gap: 5px;
+}
+.on {
+  font-weight: 750;
+}
+.conditions span {
+  min-width: 0;
+}
+#output {
+  margin: 0 auto 30px;
+}
+.bands {
+  border-bottom: 1px solid var(--line);
+  gap: 25px;
+}
+.tab {
+  position: relative;
+  min-height: 49px;
+  padding: 8px 14px;
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 500;
+  gap: 9px;
+}
+.tab span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.tab[aria-pressed='true'] {
+  color: var(--green);
+  font-weight: 700;
+}
+.tab[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  bottom: -1px;
+  background: currentColor;
+}
+.resultTitle {
+  padding-top: 12px;
+  margin-bottom: 3px;
+  justify-content: start;
+}
+.resultTitle h2 {
+  font: 700 21px/1.3 var(--serif);
+  margin: 0;
+}
+.resultTitle > span,
+.byline {
+  color: var(--muted);
+  font-size: 14px;
+}
+.resultMenu {
+  margin-left: auto;
+  gap: 5px;
+  font-size: 14px;
+}
+.stripNote {
+  margin-bottom: 13px;
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.entries {
+  min-width: 0;
+}
+.entry {
+  border-top: 1px solid var(--line);
+  padding: 19px 0 14px;
+  background: var(--paper);
+}
+.entry.chosen {
+  border-left: 3px solid var(--green);
+  background: var(--wash);
+  padding: 18px 16px 12px;
+}
+.byline time {
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.entry h2 {
+  margin: 9px 0 6px;
+}
+.entry h2 button {
+  display: block;
+  text-align: left;
+  font: 650 20px/1.4 var(--serif);
+  padding: 0;
+  color: var(--ink);
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+.entry .finding {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 6px 0 10px;
+}
+.matched {
+  border-left: 2px solid var(--rule);
+  padding: 4px 9px;
+}
+.badges {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.badges > span {
+  background: var(--soft);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  padding: 4px 7px;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  border-radius: 4px;
+}
+.badges > span:nth-child(2) {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+.pending .badges > span:nth-child(2) {
+  background: var(--ochre-bg);
+  color: var(--ochre);
+}
+.clarified .badges > span:nth-child(2) {
+  background: var(--mint);
+  color: var(--green);
+}
+.entryActions {
+  margin-top: 5px;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.entryActions button {
+  font-size: 14px;
+  min-width: 44px;
+}
+.entryActions button:nth-child(2) {
+  margin-left: auto;
+  color: var(--muted);
+}
+.readSource {
+  font-size: 15px;
+}
+.sibling button {
+  background: var(--mint);
+  width: 100%;
+  padding: 8px 12px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.emptyState {
+  margin-top: 12px;
+  background: var(--wash);
+  padding: 22px 18px;
+}
+.emptyState h3 {
+  font-size: 17px;
+}
+.emptyState .group {
+  margin-top: 10px;
+}
+.reading {
+  background: var(--wash);
+  border-radius: 7px;
+  padding: 19px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reading h2 {
+  font-size: 19px;
+}
+.reading .pair button {
+  min-width: 44px;
+}
+.reading details {
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}
+.reading summary,
+.logic summary,
+.domain summary {
+  min-height: 44px;
+  padding: 11px 0;
+  line-height: 1.5;
+}
+.proof {
+  border-top: 1px solid var(--line);
+  margin: 8px 0 16px;
+  padding: 15px 0 0;
+}
+.proof h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+.proof blockquote {
+  padding-left: 12px;
+  border-left: 3px solid var(--green);
+  margin: 12px 0;
+}
+.proofLinks,
+.chipSet {
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.proofLinks a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.proofLinks a:first-child {
+  background: var(--green);
+  color: var(--on-accent);
+  padding: 9px 15px;
+  border-radius: 5px;
+}
+.proof .locator {
+  font-size: 14px;
+  margin-top: 5px;
+  color: var(--green);
+  font-weight: 600;
+}
+.comparison {
+  font-size: 14px;
+  margin: 10px 0;
+}
+.comparison > div {
+  border-left: 2px solid var(--line);
+  padding: 7px 10px;
+}
+.comparison .target {
+  border-color: var(--green);
+  background: var(--mint);
+}
+.comparison a {
+  line-break: anywhere;
+}
+.comparison p {
+  margin-top: 5px;
+}
+.reading .ref {
+  font-size: 14px;
+}
+@media (min-width: 1100px) {
+  .spread.readingOpen {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .readingOpen .reading {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+  }
+}
+@media (max-width: 1099px) {
+  .entry.chosen {
+    border-left: 0;
+    background: var(--paper);
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .entry .reading {
+    border-left: 3px solid var(--green);
+    border-radius: 2px;
+    padding: 9px 14px;
+    margin-top: 7px;
+  }
+  .reading h2 {
+    font-size: 17px;
+  }
+}
+dialog[data-panel='fields'],
+dialog[data-panel='tools'],
+dialog[data-panel='theme'],
+dialog[data-panel='resultsMenu'] {
+  width: min(520px, 96vw);
+}
+.tools .actions {
+  gap: 0;
+}
+.tools h2 {
+  font-size: 19px;
+}
+.sheetMenu {
+  display: grid;
+  gap: 0;
+}
+.sheetMenu button {
+  min-height: 49px;
+  justify-content: start;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+.fieldDialog input[type='search'] {
+  width: 100%;
+  margin-top: 14px;
+}
+.fieldDialog p {
+  font-size: 14px;
+}
+.domain {
+  border-top: 1px solid var(--line);
+}
+.fieldRow,
+.logic label {
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+  align-items: center;
+  min-height: 46px;
+}
+.fieldRow b {
+  font-size: 14px;
+  margin-left: auto;
+  color: var(--muted);
+}
+.fieldRow:has(:checked) {
+  font-weight: 700;
+  color: var(--green);
+}
+.fieldRow input,
+.logic input {
+  margin: 0;
+  min-height: 18px;
+  width: 18px;
+  accent-color: var(--green);
+}
+.domain details {
+  padding-left: 30px;
+}
+.domain summary {
+  font-size: 14px;
+  padding-block: 10px;
+  color: var(--muted);
+}
+.fieldEnd {
+  position: sticky;
+  bottom: -28px;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  padding: 12px 0 21px;
+}
+.chipSet {
+  gap: 5px;
+  max-height: 96px;
+  overflow: auto;
+  margin: 0 0 4px;
+}
+.chipSet button {
+  background: var(--mint);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.fieldEnd .pair {
+  margin-top: 6px;
+}
+.fPanel {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fPanel select {
+  max-width: 100%;
+  width: 100%;
+  display: block;
+  margin-top: 5px;
+}
+.fPanel label {
+  font-size: 15px;
+}
+.themePicker {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.themePicker button {
+  padding: 10px 15px;
+}
+.themePicker button[aria-pressed='true'] {
+  background: var(--mint);
+}
+.resultMenu,
+.conditions button {
+  min-width: 44px;
+}
+footer small {
+  display: block;
+}
+footer .pair button {
+  font-size: 14px;
+}
+@media (max-width: 730px) {
+  .wrap,
+  #header .wrap {
+    width: calc(100% - 32px);
+  }
+  .top {
+    min-height: 56px;
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding: 3px 0;
+  }
+  .top nav {
+    display: none;
+  }
+  .top .actions {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .mobileMenu {
+    display: inline-flex;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 6px;
+    padding: 0;
+    white-space: nowrap;
+  }
+  .brand svg {
+    width: 24px;
+    height: 28px;
+  }
+  .top .actions button {
+    min-width: 44px;
+    padding: 0;
+  }
+  .hero > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 0 0;
+  }
+  #searchModes .fieldButton,
+  #search {
+    height: 46px;
+    min-height: 46px;
+  }
+  #search {
+    padding: 1px 3px 1px 11px;
+    gap: 7px;
+  }
+  #search kbd {
+    display: none;
+  }
+  #search .primary {
+    background: none;
+    color: var(--green);
+    padding: 0 10px;
+    font-size: 15px;
+    min-height: 44px;
+  }
+  #q {
+    font-size: 15px;
+  }
+  #discussion-home {
+    padding-top: 1px;
+  }
+  .overlap {
+    display: none;
+  }
+  .summary > div {
+    gap: 5px;
+  }
+  .summary .allPapers {
+    margin-left: 3px;
+  }
+  .summary {
+    gap: 0;
+    font-size: 13px;
+  }
+  .summary button {
+    font-size: 14px;
+  }
+  .bands {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+  }
+  .bands .tab {
+    font-size: 15px;
+    padding: 6px 0;
+    min-height: 45px;
+    gap: 5px;
+  }
+  .tab span {
+    font-size: 12px;
+  }
+  .resultTitle {
+    gap: 8px;
+    margin-bottom: 2px;
+    padding-top: 5px;
+  }
+  .resultTitle h2 {
+    font-size: 18px;
+  }
+  .resultTitle > span {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  .resultMenu {
+    margin-left: 0;
+    font-size: 13px;
+  }
+  .resultMenu span {
+    display: none;
+  }
+  .entry {
+    padding: 15px 0 8px;
+  }
+  .entry h2 button {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .entry .finding {
+    line-height: 1.5;
+  }
+  .byline {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .fPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  dialog .pane {
+    padding: 13px 16px 20px;
+  }
+  .fieldEnd {
+    bottom: -20px;
+  }
+  .tools h2 {
+    font-size: 17px;
+    max-width: none;
+  }
+  .tools .actions button {
+    min-width: 36px;
+    font-size: 14px;
+  }
+  .tools {
+    padding: 5px 12px;
+  }
+  .tools h2 {
+    max-width: calc(100% - 187px);
+  }
+  .top .themeButton {
+    font-size: 21px;
+  }
+  .studentBar {
+    font-size: 13px;
+  }
+  .summary > div {
+    min-width: 0;
+  }
+  .conditions {
+    font-size: 13px;
+  }
+  .summary .advanced svg:first-child {
+    display: none;
+  }
+  dialog[data-panel='fields'] {
+    width: 100vw;
+    margin: auto 0 0;
+    border-radius: 16px 16px 0 0;
+    max-width: 100vw;
+  }
+}
+@media (max-width: 420px) {
+  html:lang(en) .tab span {
+    display: none;
+  }
+  .tab span {
+    max-width: 45px;
+  }
+  .tools {
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+  .tools .actions {
+    flex-wrap: nowrap;
+  }
+  .tools .actions button {
+    min-width: 34px;
+  }
+  .tools h2 {
+    max-width: none;
+    line-height: 1.2;
+  }
+  .summary .advanced {
+    font-size: 13px;
+  }
+  .summary .allPapers {
+    font-size: 13px;
+  }
+  .tab {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .wrap,
+  #header .wrap {
+    width: calc(100% - 24px);
+  }
+  .brand {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .brand svg {
+    width: 21px;
+  }
+  html:lang(en) .brand {
+    font-size: 15px;
+  }
+  .tab span {
+    display: none;
+  }
+  .bands .tab {
+    font-size: 14px;
+  }
+  .resultTitle h2 {
+    font-size: 16px;
+  }
+  .resultTitle > span {
+    font-size: 12px;
+  }
+  .resultTitle {
+    gap: 3px;
+  }
+  .summary button,
+  .summary {
+    font-size: 12px;
+  }
+  .summary .advanced svg {
+    display: none;
+  }
+  .entry h2 button {
+    font-size: 18px;
+  }
+  .top .actions button {
+    min-width: 42px;
+  }
+  .tools h2 {
+    font-size: 16px;
+  }
+  .tools {
+    padding: 6px 9px;
+  }
+  .fieldEnd b {
+    font-size: 14px;
+  }
+  .pane .block {
+    padding: 12px;
+  }
+  .studentBar {
+    flex-wrap: wrap;
+  }
+  .summary .allPapers {
+    gap: 1px;
+  }
+}
+
+.queryRole {
+  display: block;
+  font-size: 14px;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.bands .tab {
+  min-width: 44px;
+}
+.top .actions button {
+  min-width: 44px;
+}
+#search .primary {
+  min-height: 44px;
+}
+.summary button,
+.entryActions button {
+  min-width: 44px;
+}
+.fieldEnd {
+  padding-bottom: 22px;
+}
+.fieldRow {
+  scroll-margin-bottom: 180px;
+}
+.resultTitle .resultMenu {
+  min-width: 44px;
+}
+@media (max-width: 730px) {
+  .summary > div {
+    flex-wrap: wrap;
+    gap: 0 3px;
+  }
+  .summary .overlap {
+    display: inline;
+    font-size: 12px;
+  }
+  .summary .allPapers {
+    margin: 0 0 0 4px;
+  }
+  .summary .advanced {
+    white-space: nowrap;
+  }
+  .top .actions {
+    gap: 0;
+  }
+  .tools .actions {
+    gap: 0;
+  }
+  .tools .actions button {
+    min-width: 44px;
+  }
+  .tools h2 {
+    font-size: 16px;
+  }
+  .top .brand {
+    padding: 0;
+  }
+  .summary {
+    line-height: 1.4;
+  }
+}
+@media (max-width: 415px) {
+  html:lang(en) .summary .overlap {
+    display: none;
+  }
+  .tools .actions > button[data-appearance] {
+    display: none;
+  }
+  .tools .actions > button[data-appearance='dark'],
+  html[data-theme='dark'] .tools .actions > button[data-appearance='light'] {
+    display: inline-flex;
+  }
+  html[data-theme='dark'] .tools .actions > button[data-appearance='dark'] {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .summary .overlap {
+    display: none;
+  }
+}
+
+#guides:not(:empty) {
+  display: flex;
+  width: 100%;
+  gap: 6px 14px;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+#guides [aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  color: var(--green);
+}
+.fieldLegend {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 5px 0 9px;
+}
+
+/* Scope totals remain independent of the selected section. */
+.summary {
+  display: block;
+}
+.summary > .scopeHeader {
+  gap: 0 16px;
+}
+.scopeHeader,
+.scopeActions,
+.countBar summary,
+.countBar summary > span,
+.matchedList summary {
+  display: flex;
+  align-items: center;
+}
+.scopeHeader {
+  gap: 8px 18px;
+  justify-content: space-between;
+  position: relative;
+  flex-wrap: wrap;
+  margin: 5px 0 0;
+}
+.scopeActions {
+  gap: 14px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.scopeActions button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.countBar {
+  min-width: 0;
+  flex: 1 0 auto;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 14px;
+}
+.countBar summary {
+  list-style: none;
+  gap: 10px 19px;
+  min-height: 44px;
+  font-weight: 400;
+  color: var(--muted);
+  width: fit-content;
+}
+.countBar summary::-webkit-details-marker,
+.matchedList summary::-webkit-details-marker {
+  display: none;
+}
+.countBar summary > span {
+  gap: 6px;
+  line-height: 1.3;
+}
+.countBar strong {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.countBar[open] summary svg,
+.matchedList[open] summary svg {
+  transform: rotate(180deg);
+}
+.countGuide,
+.matchExplanation {
+  background: var(--wash);
+  padding: 12px 16px;
+  border-left: 3px solid var(--green);
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+.countGuide p {
+  margin-top: 6px;
+}
+.countGuide small {
+  display: block;
+  margin-top: 6px;
+}
+.scopeConditions,
+.noticeTotal {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 4px 0 8px;
+}
+.scopeConditions {
+  overflow-wrap: anywhere;
+}
+.resultTitle .resultMenu span {
+  display: inline;
+}
+.resultTitle .resultMenu {
+  min-width: fit-content;
+  font-size: 14px;
+}
+.matchedList summary {
+  gap: 8px;
+  cursor: pointer;
+  min-height: 40px;
+  list-style: none;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 500;
+}
+.matchedList summary > span:nth-child(2) {
+  flex: none;
+}
+.entry .matched {
+  min-width: 0;
+  display: block;
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  line-height: 22px;
+  color: var(--muted);
+}
+.matchedList .matched {
+  flex: 1;
+}
+.matchedList summary .matched b {
+  color: var(--green);
+}
+.entry > div.matched {
+  padding-bottom: 2px;
+}
+.hitFull {
+  padding: 10px 12px 4px;
+  border-left: 2px solid var(--green);
+  background: var(--wash);
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+.hitFull p {
+  margin-top: 6px;
+}
+.noticeProof p {
+  font-size: 15px;
+}
+.noticeProof b {
+  color: var(--green);
+}
+.scopeActions button svg {
+  flex: none;
+}
+@media (max-width: 1040px) {
+  .scopeHeader {
+    gap: 0;
+  }
+  .countBar {
+    flex-basis: 100%;
+  }
+  .countBar summary {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .scopeActions {
+    flex: 1 0 100%;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .scopeActions .advanced {
+    margin-left: auto;
+  }
+  .scopeActions .allPapers {
+    margin-right: 2px;
+  }
+  .countBar summary {
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 740px) {
+  .countBar summary {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr 1fr 1.23fr 15px;
+    gap: 3px;
+    width: 100%;
+    padding: 6px 0 7px;
+  }
+  .countBar summary > span {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 100%;
+    gap: 4px;
+    align-items: end;
+    justify-content: start;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .countBar strong {
+    font-size: 15px;
+  }
+  .countBar summary > span > span {
+    overflow-wrap: normal;
+  }
+  .countBar summary svg {
+    align-self: center;
+  }
+  .scopeActions {
+    font-size: 14px;
+  }
+  .scopeActions button {
+    gap: 4px;
+  }
+  .scopeHeader {
+    margin-top: 4px;
+  }
+  .scopeConditions {
+    font-size: 13px;
+  }
+  .scopeActions .allPapers {
+    margin-left: 0;
+  }
+  .scopeActions .advanced svg:first-child {
+    display: none;
+  }
+  .matchedList summary {
+    min-height: 44px;
+  }
+  .entry h2 {
+    margin-bottom: 4px;
+  }
+  .entry .finding {
+    margin-top: 4px;
+  }
+  .resultTitle {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .resultTitle h2 {
+    min-width: 0;
+  }
+  .resultTitle > span {
+    white-space: nowrap;
+  }
+  .resultMenu svg:first-child {
+    width: 15px;
+  }
+  .resultMenu {
+    gap: 4px;
+  }
+}
+@media (max-width: 420px) {
+  .resultTitle .resultMenu {
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .resultTitle .resultMenu svg:last-child {
+    display: none;
+  }
+  .resultTitle {
+    gap: 5px;
+  }
+  .scopeActions .advanced svg,
+  .scopeActions .allPapers svg {
+    display: none;
+  }
+  .scopeActions {
+    gap: 10px;
+  }
+  .countBar summary > span:last-of-type {
+    justify-content: center;
+  }
+}
+@media (max-width: 360px) {
+  .countBar summary > span {
+    font-size: 13px;
+  }
+  .scopeActions button {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .scopeActions {
+    gap: 6px;
+  }
+  .resultTitle h2 {
+    font-size: 16px;
+  }
+  .resultTitle > span {
+    font-size: 13px;
+  }
+  .resultTitle .resultMenu {
+    font-size: 13px;
+  }
+  .countBar summary {
+    grid-template-columns: 0.77fr 0.98fr 1fr 1.23fr 15px;
+  }
+  .countBar strong {
+    font-size: 14px;
+  }
+  .scopeActions button[data-act='clear'] svg {
+    display: none;
+  }
+  .countBar summary > span:last-of-type {
+    justify-content: start;
+  }
+}
 </style>
 </head>
 <body>
@@ -923,7 +2230,7 @@ label {
 <div class="searchHead"><h1>研究档案检索</h1><div id="catalogNote"></div><div id="searchModes"></div></div>
 <form id="search" role="search">
 <label for="q" id="searchIcon" aria-label="关键词"></label>
-<input type="search" aria-label="检索关键词" placeholder="搜索论文、署名、机构或 DOI" autocomplete="off" id="q" maxlength="180">
+<input type="search" aria-label="检索关键词" placeholder="搜索论文、署名、机构或 DOI" autocomplete="off" id="q" maxlength="4096">
 <kbd>Ctrl K</kbd><button type="submit" class="primary">检索</button>
 </form>
 <div id="guides"></div>
@@ -1027,6 +2334,1631 @@ const mentorSame = mPair(
   'Review each byline separately. A shared name or institution does not establish a common identity.',
 );
 
+const fieldConfig=[
+  [
+    "ai",
+    "人工智能与计算",
+    "AI & computing",
+    "人工智能|计算机|计算科学|AI|computer science|artificial intelligence|CS",
+    [
+      [
+        "ml",
+        "机器学习",
+        "Machine learning",
+        "深度学习|神经网络|ML|deep learning",
+        "machine learning|deep learning|reinforcement learning|deep neural|neural networks?|transformers?|diffusion models?|support vector|federated learning|vision.language models?|large language models?|artificial intelligence|convolutional|self.supervised learning|bayesian learning|representation learning|MMLU.Pro|MedSAM|gradient descent",
+        "ICML|AISTATS|COLT|ACML|CLeaR|UAI|MIDL|ALT"
+      ],
+      [
+        "cv",
+        "计算机视觉",
+        "Computer vision",
+        "视觉|图像识别|CV",
+        "computer vision|image (?:segmentation|recognition|classification|retrieval|synthesis|generation)|object detection|video generation|vision.language|medical images?|image processing",
+        "CVPR|ICCV|ECCV|MIDL"
+      ],
+      [
+        "nlp",
+        "自然语言处理",
+        "Language & NLP",
+        "语言模型|大模型|NLP|LLM|自然语言",
+        "natural language|language models?|LLMs?|multilingual|language understanding|machine translation|question answering|MMLU.Pro|LongBench",
+        "ACL|EMNLP|NAACL|COLM"
+      ],
+      [
+        "robot",
+        "机器人与控制",
+        "Robotics",
+        "机器人|自动驾驶|robotics",
+        "robots?|robotic|robotics|autonomous driving|motion planning|autonomous vehicles?",
+        "CoRL"
+      ],
+      [
+        "systems",
+        "计算系统",
+        "Computing systems",
+        "软件|系统|software",
+        "cloud computing|software engineering|distributed computing|internet of things|wireless sensor networks?|edge computing|computer networks?|blockchain|databases?"
+      ]
+    ]
+  ],
+  [
+    "med",
+    "医学与健康",
+    "Medicine & health",
+    "临床|医学|医疗|健康|medicine|health|medical",
+    [
+      [
+        "clinical",
+        "临床医学",
+        "Clinical medicine",
+        "临床研究|临床试验|clinical",
+        "clinical|patient[s]?|therapy|therapeutic|diagnosis|survival analysis|paediatric|pediatric|medical|MRI biomarkers|antenatal|magnesium sulphate|cardiovascular|cardiac|diabetes|diabetic|dementia|stroke|hospital|atopic dermatitis|aortic aneurysm",
+        "MIDL|EBioMedicine"
+      ],
+      [
+        "imaging",
+        "医学影像",
+        "Medical imaging",
+        "影像|MRI|核磁",
+        "magnetic resonance imaging|medical (?:image[s]?|imaging|vision)|MR.based|MRI|computed tomography|radiographic|radiology|mammogra(?:phy|m)|fundus image[s]?",
+        "MIDL"
+      ],
+      [
+        "cancer",
+        "肿瘤学",
+        "Oncology",
+        "肿瘤|癌症|癌|cancer",
+        "cancers?|carcinomas?|oncolog[a-z]+|leukemia|tumou?rs?|melanoma|glioma|lymphoma|metastasis|colorectal cancer"
+      ],
+      [
+        "ph",
+        "公共卫生",
+        "Public health",
+        "流行病学|公共健康|epidemiology",
+        "public health|population.based|epidemiolog[a-z]+|mortality|healthcare|health care|health polic[a-z]+|pandemic|covid.19|health disparities|infectious diseases?"
+      ]
+    ]
+  ],
+  [
+    "life",
+    "生命科学",
+    "Life sciences",
+    "生物学|生物|biology|life science",
+    [
+      [
+        "mol",
+        "分子与细胞",
+        "Molecular & cell biology",
+        "细胞|分子生物学|基因|genetics",
+        "proteins?|cells?|cellular|genes?|genetic|genomics?|transcription|gene expression|dna|rna|mrna|immun[o-z][a-z]*|enzyme[s]?|mitochondri[a-z]+|kinases?|metaboli[a-z]+|integrin|chaperonin|microRNA|NF.kappaB",
+        "PLOS Genetics"
+      ],
+      [
+        "eco",
+        "进化与生态",
+        "Evolution & ecology",
+        "生态学|进化|ecology",
+        "evolutionary biology|phylogen[a-z]+|clades?|biodiversity|ecosystems?|ecolog[a-z]+|species diversity|conservation biology|plant diversity"
+      ],
+      [
+        "neuro",
+        "神经科学",
+        "Neuroscience",
+        "脑科学|神经|neuroscience",
+        "brain|cortical|neurons?|neuronal|white matter|neuroscien[a-z]+|neuroimag[a-z]+|synap[a-z]+|mismatch negativity"
+      ],
+      [
+        "vet",
+        "动物与农业",
+        "Animal & agricultural science",
+        "农业|兽医|veterinary",
+        "veterinary|dogs?|canine|animal model[s]?|mice|porcine|agricultur[a-z]+|livestock|cattle|wheat|rice yields?|crop yields?"
+      ]
+    ]
+  ],
+  [
+    "math",
+    "数学与统计",
+    "Mathematics & statistics",
+    "数学|统计|math|statistics",
+    [
+      [
+        "stats",
+        "统计推断",
+        "Statistical inference",
+        "数理统计|统计学|statistical inference",
+        "bayesian|regression|estimator[s]?|statistical inference|probabilistic|causal inference|confidence intervals?|meta.analysis|randomized trials?|monte carlo|likelihood|hypothesis testing",
+        "AISTATS"
+      ],
+      [
+        "maths",
+        "数学与优化",
+        "Mathematics & optimisation",
+        "最优化|optimization",
+        "optimization|optimisation|differential equations?|convex|linear algebra|stochastic processes?|theorem|mathematical|combinatorial|optimal transport|topological|wasserstein"
+      ]
+    ]
+  ],
+  [
+    "earth",
+    "物理、材料与地球",
+    "Physics, materials & Earth",
+    "物理|材料|地球科学|physics|materials|environment",
+    [
+      [
+        "material",
+        "物理与材料",
+        "Physics & materials",
+        "材料科学|超导|凝聚态|superconductivity",
+        "superconduct[a-z]+|lk.99|quantum|crystal[s]?|semiconductor[s]?|photovoltaic|metallic|thin films?|nanoparticles?|alloys?|graphene|electrochemical|thermoelectric|polymers?|mechanical properties"
+      ],
+      [
+        "earthsci",
+        "地球与环境",
+        "Earth & environment",
+        "地学|环境|气候|climate",
+        "climate|atmospheric|ocean[s]?|geolog[a-z]+|earthquake|seismic|soil|carbon emissions?|environmental|air pollution|groundwater|hydrolog[a-z]+|urban heat|remote sensing"
+      ]
+    ]
+  ],
+  [
+    "social",
+    "社会与行为",
+    "Society & behaviour",
+    "社会科学|社会|人文|social sciences",
+    [
+      [
+        "econ",
+        "经济与管理",
+        "Economics & management",
+        "经济学|金融|管理|economics",
+        "economic|financial|stock (?:price|market)|corporate|fiscal|monetary|investment|leadership|consumer behavior|entrepreneurship|labor market"
+      ],
+      [
+        "behaviour",
+        "心理与社会",
+        "Psychology & society",
+        "心理学|社会学|行为|心理|psychology",
+        "psycholog[a-z]+|social media|psychosocial|socioeconomic|depressi(?:on|ve)|anxiety|emotional|mental health|cognitive|unethical behaviour|public perception|educational|students?|greed|motivation|sentiment analysis"
+      ]
+    ]
+  ],
+  [
+    "other",
+    "未分类",
+    "Unclassified",
+    "未知|unknown",
+    []
+  ]
+]
+, reviewConfig=[
+  {
+    "key": "10.1371/journal.pcbi.0030051",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/17367204/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/17658946/",
+    "on": "2007-07",
+    "kind": "retraction",
+    "claim": "invalid",
+    "where": [
+      "终段，表 1–6 重算",
+      "Closing paragraphs, Tables 1–6"
+    ],
+    "finding": [
+      "脚本把置信度配给了错误的分支。重算发现相关性，撤稿通知明确否定标题中的“不相关”结论。",
+      "Confidence values were assigned to the wrong clades. Reanalysis found correlations and the notice invalidates the title claim."
+    ],
+    "limit": [
+      "只涉及该文的分支置信度与准确性分析。",
+      "Limited to the analysis of clade confidence and accuracy."
+    ],
+    "notice": "10.1371/journal.pcbi.0030158",
+    "core": true
+  },
+  {
+    "key": "10.1371/journal.pone.0093095",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/24691404/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/25226277/",
+    "on": "2014-09-16",
+    "kind": "retraction",
+    "claim": "lost",
+    "where": [
+      "编辑列举的方法问题及末段",
+      "Editors’ methods list and final paragraph"
+    ],
+    "finding": [
+      "合并不同设计的试验却未分层，编辑认定该分析的儿童用药有效性和安全性结论失去可靠支持。",
+      "The pooled trials were not stratified by design. Editors found the paediatric efficacy and safety conclusions compromised."
+    ],
+    "limit": [
+      "只判断该篇荟萃分析的证明力，不能据此推断治疗本身的效果。",
+      "This concerns the meta-analysis, without a finding about the treatment itself."
+    ],
+    "notice": "10.1371/journal.pone.0108566",
+    "core": true
+  },
+  {
+    "key": "10.1371/journal.pone.0080145",
+    "edition": "https://doi.org/10.1371/journal.pone.0080145",
+    "ref": "https://doi.org/10.1371/journal.pone.0102393",
+    "on": "2014-07-03",
+    "kind": "retraction",
+    "claim": "lost",
+    "where": [
+      "撤稿通知第 2–3 段，图 1、2、4",
+      "Retraction, paragraphs 2–3, Figs. 1, 2 and 4"
+    ],
+    "finding": [
+      "取样位置与文中所述不符。作者在正式撤稿中确认现有证据不足以支撑主要结论。",
+      "Sampling did not match the reported location. The formal retraction says the main conclusion lacks sufficient evidence."
+    ],
+    "limit": [
+      "只涉及受影响图表与该研究主张，未据此认定个人责任。",
+      "This applies to the affected figures and the study claim alone."
+    ],
+    "core": true
+  },
+  {
+    "key": "10.1371/journal.pone.0084127",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/24376788/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/24740414/",
+    "on": "2014-04-16",
+    "kind": "retraction",
+    "claim": "lost",
+    "where": [
+      "撤稿通知末段，细胞系鉴定",
+      "Retraction, final paragraph on cell identity"
+    ],
+    "finding": [
+      "细胞系复核发现交叉污染。撤稿通知明确指出本研究对肾细胞癌的适用性及结论受损。",
+      "Cell line checks found cross-contamination. The notice says this undermines the renal carcinoma conclusions."
+    ],
+    "limit": [
+      "适用范围为原文所用细胞系及据此作出的推论。",
+      "Limited to the cell lines used and the inferences drawn here."
+    ],
+    "notice": "10.1371/journal.pone.0095904",
+    "core": true
+  },
+  {
+    "key": "10.1371/journal.pone.0051549",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/23272116/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/25208330/",
+    "on": "2014-09-10",
+    "kind": "retraction",
+    "claim": "lost",
+    "where": [
+      "撤稿通知末段，原材料的适用性",
+      "Retraction, closing statement on relevance"
+    ],
+    "finding": [
+      "细胞来源核对发现污染。撤稿通知指出相关结果不能可靠支持该文对腺样囊性癌的推论。",
+      "Contamination was confirmed. The notice says the findings no longer reliably support the article’s inference about adenoid cystic carcinoma."
+    ],
+    "limit": [
+      "仅限本研究中的材料及其结论。",
+      "Applies to this study and its materials only."
+    ],
+    "notice": "10.1371/journal.pone.0108117",
+    "core": true
+  },
+  {
+    "key": "10.1371/journal.pone.0248767",
+    "edition": "https://doi.org/10.1371/journal.pone.0248767",
+    "ref": "https://doi.org/10.1371/journal.pone.0276122",
+    "on": "2022-10-07",
+    "kind": "concern",
+    "claim": "risk",
+    "where": [
+      "表 1、表 2 和声明末两段",
+      "Tables 1 and 2 and closing paragraphs"
+    ],
+    "finding": [
+      "多个数据集之间存在差异，编辑未能核实相关数据准确性。组间比较的可信度仍待确认。",
+      "Dataset discrepancies remain unresolved. Editors could not verify the affected data, leaving group comparisons in question."
+    ],
+    "limit": [
+      "通讯方说明个体数据受法律限制。缺少材料不足以判定数据有误。",
+      "The response cites legal limits on individual data. Unavailability alone does not establish error."
+    ]
+  },
+  {
+    "key": "10.1371/journal.pone.0019724",
+    "edition": "https://doi.org/10.1371/journal.pone.0019724",
+    "ref": "https://doi.org/10.1371/journal.pone.0216434",
+    "on": "2019-04-30",
+    "kind": "concern",
+    "claim": "risk",
+    "where": [
+      "声明中图 1A、2A、6A 及补充数据段",
+      "Figures 1A, 2A, 6A and supporting data"
+    ],
+    "finding": [
+      "部分图像依据缺失，补表也未覆盖全部重复测量。相关定量比较仍需复核。",
+      "Some images were unavailable and the tables lacked some replicates. The reported comparisons remain open to verification."
+    ],
+    "limit": [
+      "作者解释图 3、6B 共用对照，未解决图 1A 原件缺失。",
+      "The reply explains shared controls in Figs. 3 and 6B. Missing Fig. 1A data remain unresolved."
+    ]
+  },
+  {
+    "key": "10.1371/journal.pntd.0002173",
+    "edition": "https://doi.org/10.1371/journal.pntd.0002173",
+    "ref": "https://doi.org/10.1371/journal.pntd.0012471",
+    "on": "2024-09-05",
+    "kind": "concern",
+    "claim": "risk",
+    "where": [
+      "图 2D–E、补件 S1–S2 与编辑评估",
+      "Figures 2D–E, files S1–S2 and editorial assessment"
+    ],
+    "finding": [
+      "原图依据缺失，图 2 的可重复性仍有疑问。补做实验对部分结论提供支持。",
+      "Original data are missing. Repeat tests support part of the conclusion, but reproducibility of Figure 2 remains unresolved."
+    ],
+    "limit": [
+      "局部高低顺序有变化。编委审核补交资料后仍支持相应结论，未解除原始资料缺口。",
+      "A local ordering changed. Editorial assessment supports the related conclusion, but missing originals remain unresolved."
+    ]
+  },
+  {
+    "key": "10.1371/journal.pbio.1000025",
+    "edition": "https://doi.org/10.1371/journal.pbio.1000025",
+    "ref": "https://doi.org/10.1371/journal.pbio.3001840",
+    "on": "2022-10-05",
+    "kind": "concern",
+    "claim": "risk",
+    "where": [
+      "关注声明末段，图 10F 左上",
+      "Closing assessment, Fig. 10F, upper left"
+    ],
+    "finding": [
+      "原始图像未能找回，替换图不能消除对原图的疑问。该图支持的比较仍待复核。",
+      "The original image could not be recovered. A replacement leaves the original comparison unresolved."
+    ],
+    "limit": [
+      "已提供替换图与其他支持材料，疑问限于所指面板。",
+      "A replacement and supporting material were supplied. The concern is panel-specific."
+    ]
+  },
+  {
+    "key": "10.1371/journal.pone.0102471",
+    "edition": "https://doi.org/10.1371/journal.pone.0102471",
+    "ref": "https://doi.org/10.1371/journal.pone.0256413",
+    "on": "2021-08-16",
+    "kind": "concern",
+    "claim": "access",
+    "where": [
+      "原始数据及刺激材料可用性段",
+      "Data and stimulus availability"
+    ],
+    "finding": [
+      "期刊指出开放声明与原始数据可用性不符，复查受限。主结论是否受影响尚无判断。",
+      "The journal notes a data access discrepancy. Its effect on the main finding has not been assessed."
+    ],
+    "limit": [
+      "回应列出伦理和共享限制，另有处理后数据。",
+      "The reply describes consent and sharing restrictions. Processed data are supplied."
+    ]
+  },
+  {
+    "key": "10.1371/journal.pbio.1001040",
+    "edition": "https://doi.org/10.1371/journal.pbio.1001040",
+    "ref": "https://doi.org/10.1371/journal.pbio.3001883",
+    "on": "2022-11-04",
+    "kind": "retraction",
+    "claim": "scope",
+    "where": [
+      "撤稿通知首段和末段，2020 年关注声明",
+      "Retraction opening and closing paragraphs, earlier 2020 concern"
+    ],
+    "finding": [
+      "期刊已撤稿。图像问题有调查依据，部分作者仍支持原结论，研究整体影响待核。",
+      "The journal retracted the paper after an image investigation. Some authors stand by the findings. Overall impact remains unassessed."
+    ],
+    "limit": [
+      "撤稿通知记录了图像问题，也记录了部分作者对结论的支持。通知更正没有恢复论文。",
+      "The notice records image findings and continuing support from some authors. The paper was not reinstated."
+    ]
+  },
+  {
+    "key": "10.1371/journal.pgen.1007806",
+    "edition": "https://doi.org/10.1371/journal.pgen.1007806",
+    "ref": "https://doi.org/10.1371/journal.pgen.1008299",
+    "on": "2019-07-23",
+    "kind": "correction",
+    "claim": "limited",
+    "where": [
+      "图 6A、图注及 S1 Appendix 前一段",
+      "Figure 6A, legend and paragraph before S1 Appendix"
+    ],
+    "finding": [
+      "图 6A 标注已更正。作者称相应实验结果不受影响，未对整篇主结论作出同等说明。",
+      "Figure 6A labels were corrected. The authors report no effect on the experiments concerned. Article-wide impact remains unassessed."
+    ],
+    "limit": [
+      "不把局部实验说明扩大为对全文的确认。",
+      "The assurance applies only to the named experiments."
+    ]
+  },
+  {
+    "key": "10.1371/journal.pcbi.1002597",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/22829758/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/28129331/",
+    "on": "2017-01-27",
+    "kind": "correction",
+    "claim": "minor",
+    "where": [
+      "撤回引文的说明及更正末段",
+      "Cited retractions and final statement"
+    ],
+    "finding": [
+      "期刊更正涉及被撤回的引文及相关文字。编辑和作者在更正中明确说明论文结论未变。",
+      "A correction addresses retracted references and related wording. The editors and authors explicitly report no change to the conclusions."
+    ],
+    "limit": [
+      "被引用文献的撤稿不转移给本篇。",
+      "Retractions of cited papers do not transfer to this paper."
+    ],
+    "notice": "10.1371/journal.pcbi.1005263"
+  },
+  {
+    "key": "10.1371/journal.pbio.0040031",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/16366736/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/26714029/",
+    "on": "2015-12-29",
+    "kind": "correction",
+    "claim": "resolved",
+    "where": [
+      "勘误中图 7A 的证据说明",
+      "Correction, assessment of Fig. 7A"
+    ],
+    "finding": [
+      "原图 7A 已移除。勘误说明其他材料仍支持相关结果，论文结论未变。",
+      "Figure 7A was removed. The correction says other evidence supports the result and the conclusions are unchanged."
+    ],
+    "limit": [
+      "保留原图缺失记录，不据澄清抹去材料变更。",
+      "The missing original and the panel removal remain part of the history."
+    ],
+    "notice": "10.1371/journal.pbio.1002346"
+  },
+  {
+    "key": "10.48550/arxiv.2105.05233",
+    "edition": "https://arxiv.org/abs/2105.05233v1",
+    "ref": "https://github.com/openai/guided-diffusion/issues/3#issuecomment-841756793",
+    "on": "2021-05-16",
+    "kind": "discussion",
+    "claim": "explained",
+    "where": [
+      "v1 第 17 页附录 C 图 8 和项目问题 3 回复",
+      "v1 p. 17, Appendix C, Figure 8 and issue 3 reply"
+    ],
+    "finding": [
+      "图 8 同行图像相似的原因已说明。图注与项目回复均指向固定随机种子。",
+      "The caption and project reply explain the similar images in each row of Fig. 8 by a fixed seed."
+    ],
+    "limit": [
+      "仅回答图像生成设置，未独立重复实验。",
+      "The reply addresses the setting. No independent reproduction was run."
+    ],
+    "page": 17
+  },
+  {
+    "key": "10.48550/arxiv.2308.14508",
+    "edition": "https://arxiv.org/abs/2308.14508v1",
+    "ref": "https://github.com/THUDM/LongBench/issues/29#issuecomment-1782581665",
+    "on": "2023-10-27",
+    "kind": "discussion",
+    "claim": "explained",
+    "where": [
+      "v1 第 3 页统计说明及项目问题 29 的回复",
+      "v1 p. 3, counting rules and issue 29 reply"
+    ],
+    "finding": [
+      "样本长度的统计口径已说明，英文按词、中文按字符计算。",
+      "The reply explains the length counts. English uses words and Chinese uses characters."
+    ],
+    "limit": [
+      "已解释计算单位，未独立核对所有分布数值。",
+      "The unit of measurement is clear. Individual distributions were not recomputed."
+    ],
+    "page": 3
+  },
+  {
+    "key": "https://openreview.net/forum?id=s0vHSq5QEv",
+    "edition": "https://proceedings.mlr.press/v270/dong25a.html",
+    "ref": "https://openreview.net/forum?id=s0vHSq5QEv&noteId=oBZtbpRWwZ",
+    "on": "2024-08-12",
+    "kind": "response",
+    "claim": "explained",
+    "where": [
+      "评议答复与终稿第 14 页附录 C 表 5",
+      "Response and final paper, p. 14, Appendix C, Table 5"
+    ],
+    "finding": [
+      "终稿单列移动目标测试，覆盖车辆、行人和组合场景。测试覆盖疑问已有原文可查。",
+      "The final paper reports moving vehicles, pedestrians and combined tests, addressing the question about scenario coverage."
+    ],
+    "limit": [
+      "仅核对列出的测试范围，不外推到其他路况。",
+      "Only the listed scenarios are covered."
+    ],
+    "page": 14
+  },
+  {
+    "key": "10.48550/arxiv.2304.12306",
+    "edition": "https://arxiv.org/abs/2304.12306v1",
+    "ref": "https://github.com/bowang-lab/MedSAM/issues/98#issuecomment-1609864807",
+    "on": "2023-06-27",
+    "kind": "discussion",
+    "claim": "format",
+    "where": [
+      "第 10 页与项目问题 98",
+      "Page 10 and issue 98"
+    ],
+    "finding": [
+      "项目回复确认文字重复并表示将修订。仅收在该论文的历史中。",
+      "The project acknowledges repeated wording and plans a correction. Recorded in paper history only."
+    ],
+    "limit": [
+      "未据计划推断新版已发布或评估结果发生变化。",
+      "The reply does not establish a published fix or a change in results."
+    ]
+  },
+  {
+    "key": "10.1016/j.ebiom.2020.102957",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/32858399/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/35393264/",
+    "on": "2022-04-04",
+    "kind": "retraction",
+    "claim": "reversed",
+    "where": [
+      "通知正文第 1–3 段，原稿与重发稿的 Outcomes、摘要结果与解释",
+      "Notice body ¶1–3. Outcomes, Findings and Interpretation in both versions"
+    ],
+    "finding": [
+      "分组代码颠倒，白质 FA 的组间方向从较高改为较低。原稿撤回，重发稿不再支持促进白质发育的解释。",
+      "Reversed group codes changed the white matter FA comparison from higher to lower. The republication supersedes the withdrawn claim of enhanced development."
+    ],
+    "limit": [
+      "仅限这项 MRI 子研究的 109 名婴儿及主要指标。不能推断母试验临床结局，未见个人责任认定。",
+      "Limited to the primary MRI endpoint in 109 infants. This says nothing about the parent trial’s clinical outcomes or personal responsibility."
+    ],
+    "notice": "10.1016/j.ebiom.2022.103966",
+    "replacement": {
+      "doi": "10.1016/j.ebiom.2022.103923",
+      "date": "2022-03-21"
+    },
+    "core": true,
+    "issue": "primary-fa",
+    "version": "2020 original"
+  },
+  {
+    "key": "10.1038/sdata.2016.120",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/28140396/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/28900538/",
+    "on": "2017-09-05",
+    "kind": "correction",
+    "claim": "minor",
+    "where": [
+      "勘误开头与 Correction 下的 Mturk sample 段",
+      "Erratum opening and Mturk sample under Correction"
+    ],
+    "finding": [
+      "MTurk 样本的主效应系数从 −0.126 改为 +0.126。主假设检验的交互效应仍近零，勘误明确总体结论不变。",
+      "The MTurk main-effect coefficient changed from −0.126 to +0.126. The focal interaction remained near zero. The erratum confirms unchanged overall conclusions."
+    ],
+    "limit": [
+      "更正只涉及该样本的主效应，不能仅凭变号判断主假设被推翻。",
+      "The sign change concerns the main effect in this sample, not the interaction testing the primary hypothesis."
+    ],
+    "notice": "10.1038/sdata.2017.119"
+  },
+  {
+    "key": "10.1371/journal.pbio.1001040",
+    "edition": "https://doi.org/10.1371/journal.pbio.1001040",
+    "ref": "https://doi.org/10.1371/journal.pbio.3001925",
+    "on": "2022-12-02",
+    "kind": "noticeCorrection",
+    "claim": "noticeonly",
+    "where": [
+      "撤稿通知末句的勘误",
+      "Erratum to the last sentence of the notice"
+    ],
+    "finding": [
+      "期刊更正了撤稿通知中的致歉者标注，原论文的撤稿状态未变。",
+      "The correction changes the apology attribution in the retraction notice. The article remains retracted."
+    ],
+    "limit": [
+      "更正对象是通知 DOI 10.1371/journal.pbio.3001883，与论文证据的影响另行判断。",
+      "The target is notice 10.1371/journal.pbio.3001883. Article-level impact is assessed separately."
+    ],
+    "issue": "notice-apology"
+  },
+  {
+    "key": "10.18653/v1/2024.acl-long.2",
+    "edition": "https://aclanthology.org/2024.acl-long.2/",
+    "ref": "https://aclanthology.org/2024.acl-long.2v2.pdf",
+    "on": "2026-08-05",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "公式 10 与表 2、3 的结果有修订。",
+      "Equation 10 and the results in Tables 2 and 3 were revised."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2024.acl-long.15",
+    "edition": "https://aclanthology.org/2024.acl-long.15/",
+    "ref": "https://aclanthology.org/2024.acl-long.15v2.pdf",
+    "on": "2024-10-18",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "公式 1 两处笔误已改，影响范围未说明。",
+      "Two typos in equation 1 were fixed. The impact is unspecified."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2024.acl-short.45",
+    "edition": "https://aclanthology.org/2024.acl-short.45/",
+    "ref": "https://aclanthology.org/2024.acl-short.45v2.pdf",
+    "on": "2025-02-06",
+    "kind": "revision",
+    "claim": "format",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "图 2 补齐图例与坐标标签。",
+      "Figure 2 gained a legend and axis labels."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2024.acl-short.71",
+    "edition": "https://aclanthology.org/2024.acl-short.71/",
+    "ref": "https://aclanthology.org/2024.acl-short.71v2.pdf",
+    "on": "2026-11-10",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "统一并行条件后，ChrF 的效率增益从 99.5% 下调至 82.0%，COMET 结果未变。",
+      "With matched parallelism, the reported ChrF efficiency gain fell from 99.5% to 82.0%. COMET results were unchanged."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2025.acl-long.335",
+    "edition": "https://aclanthology.org/2025.acl-long.335/",
+    "ref": "https://aclanthology.org/2025.acl-long.335v2.pdf",
+    "on": "2026-01-29",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "公式、图表的细节已改，主结论影响未说明。",
+      "Details changed in equations, figures and tables. Impact on the main claim is unspecified."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2025.acl-long.942",
+    "edition": "https://aclanthology.org/2025.acl-long.942/",
+    "ref": "https://aclanthology.org/2025.acl-long.942v2.pdf",
+    "on": "2025-12-01",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "相关性分析已改，图 5、6 和第 4.4 节随之修订。",
+      "The correlation analysis, Figures 5 and 6 and section 4.4 were revised."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2025.acl-long.1141",
+    "edition": "https://aclanthology.org/2025.acl-long.1141/",
+    "ref": "https://aclanthology.org/2025.acl-long.1141v2.pdf",
+    "on": "2025-11-06",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "定理 4.2 已更正并补充说明。",
+      "The statement of Theorem 4.2 was corrected and clarified."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2025.acl-short.60",
+    "edition": "https://aclanthology.org/2025.acl-short.60/",
+    "ref": "https://aclanthology.org/2025.acl-short.60v2.pdf",
+    "on": "2026-01-10",
+    "kind": "revision",
+    "claim": "format",
+    "where": [
+      "v1、v2 第 4 页图 4",
+      "v1 and v2, p. 4, Figure 4"
+    ],
+    "finding": [
+      "修复图 4 的显示。",
+      "Figure 4 rendering was fixed."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2026.acl-long.24",
+    "edition": "https://aclanthology.org/2026.acl-long.24/",
+    "ref": "https://aclanthology.org/2026.acl-long.24v2.pdf",
+    "on": "2026-08-12",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "表 1、图 1b 与两节正文已改，结论影响待核。",
+      "Table 1, Fig. 1b and two sections changed. The implications are unclear."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2026.acl-long.689",
+    "edition": "https://aclanthology.org/2026.acl-long.689/",
+    "ref": "https://aclanthology.org/2026.acl-long.689v2.pdf",
+    "on": "2026-10-21",
+    "kind": "revision",
+    "claim": "localdata",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "数值和指标已更新，修订说明明确结论未变。",
+      "The revision changes numerical results and adds a metric, explicitly retaining the conclusions."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2026.acl-long.1159",
+    "edition": "https://aclanthology.org/2026.acl-long.1159/",
+    "ref": "https://aclanthology.org/2026.acl-long.1159v2.pdf",
+    "on": "2026-10-21",
+    "kind": "revision",
+    "claim": "localdata",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "表 1、6 基线重算，修订说明确认所提方法的结果及主结论未变。",
+      "The revision corrects baselines in Tables 1 and 6 and confirms unchanged method results and main conclusions."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2026.acl-long.1485",
+    "edition": "https://aclanthology.org/2026.acl-long.1485/",
+    "ref": "https://aclanthology.org/2026.acl-long.1485v2.pdf",
+    "on": "2026-08-12",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "附录和实验结果有变动。",
+      "Appendices and empirical results changed."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2026.acl-long.1870",
+    "edition": "https://aclanthology.org/2026.acl-long.1870/",
+    "ref": "https://aclanthology.org/2026.acl-long.1870v2.pdf",
+    "on": "2026-08-05",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "表 1、3 修正笔误，对结果的影响未说明。",
+      "Typos in Tables 1 and 3 were corrected. Impact is unspecified."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2024.emnlp-main.270",
+    "edition": "https://aclanthology.org/2024.emnlp-main.270/",
+    "ref": "https://aclanthology.org/2024.emnlp-main.270v2.pdf",
+    "on": "2024-12-01",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "表 1 修订并说明指标版本，主结果影响未明。",
+      "Table 1 and the metric version were clarified. Impact remains unassessed."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2024.emnlp-main.363",
+    "edition": "https://aclanthology.org/2024.emnlp-main.363/",
+    "ref": "https://aclanthology.org/2024.emnlp-main.363v2.pdf",
+    "on": "2025-11-05",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "图 5a 和相应分析已更正。",
+      "Figure 5a and its analysis were corrected."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2024.emnlp-main.468",
+    "edition": "https://aclanthology.org/2024.emnlp-main.468/",
+    "ref": "https://aclanthology.org/2024.emnlp-main.468v2.pdf",
+    "on": "2025-01-12",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "修改构造失败情形和定理 3 的证明。",
+      "The revision addresses a failed construction and the proof of Theorem 3."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2025.emnlp-main.592",
+    "edition": "https://aclanthology.org/2025.emnlp-main.592/",
+    "ref": "https://aclanthology.org/2025.emnlp-main.592v2.pdf",
+    "on": "2026-01-10",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "补充公式 4 的假设条件。",
+      "An assumption of equation 4 was clarified."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2025.emnlp-main.732",
+    "edition": "https://aclanthology.org/2025.emnlp-main.732/",
+    "ref": "https://aclanthology.org/2025.emnlp-main.732v2.pdf",
+    "on": "2026-09-30",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "说明数据划分并更正实验表中的数值。",
+      "Data partitions were clarified and experimental values corrected."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2025.emnlp-main.1192",
+    "edition": "https://aclanthology.org/2025.emnlp-main.1192/",
+    "ref": "https://aclanthology.org/2025.emnlp-main.1192v2.pdf",
+    "on": "2025-12-01",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "修改算法 1 的文字并补充附录，影响未说明。",
+      "Algorithm 1 text and an appendix were revised. Impact is unspecified."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2025.emnlp-main.1519",
+    "edition": "https://aclanthology.org/2025.emnlp-main.1519/",
+    "ref": "https://aclanthology.org/2025.emnlp-main.1519v2.pdf",
+    "on": "2026-05-04",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "数据集扩充，第 5.2 节基线有变。",
+      "The dataset expanded and the baseline in section 5.2 changed."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/2026.emnlp-main.7",
+    "edition": "https://aclanthology.org/2026.emnlp-main.7/",
+    "ref": "https://aclanthology.org/2026.emnlp-main.7v2.pdf",
+    "on": "2026-11-10",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "附录中的数据划分描述及数据链接有改动。",
+      "The appendix revises the split description and data link."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/2026.emnlp-main.1022",
+    "edition": "https://aclanthology.org/2026.emnlp-main.1022/",
+    "ref": "https://aclanthology.org/2026.emnlp-main.1022v2.pdf",
+    "on": "2026-12-15",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "表 1–2 和第 3 节的结果与分析有改动，摘要也已更新。",
+      "Results and analysis in Tables 1–2 and section 3 changed along with the abstract."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/2026.emnlp-main.1215",
+    "edition": "https://aclanthology.org/2026.emnlp-main.1215/",
+    "ref": "https://aclanthology.org/2026.emnlp-main.1215v2.pdf",
+    "on": "2026-11-10",
+    "kind": "revision",
+    "claim": "comparison",
+    "where": [
+      "v1、v2 摘要，第 7 页表 2 和第 8 页 4.4 节",
+      "v1 and v2 abstracts, Table 2 on p. 7 and §4.4 on p. 8"
+    ],
+    "finding": [
+      "相较多项基线的表述由持续优于改为表现可比。知识保持结果未变，整体影响待核。",
+      "Consistent gains over baselines became comparable performance. Knowledge-retention results stand. Overall impact is unresolved."
+    ],
+    "limit": [
+      "提升幅度由最大值改用平均值，不能将不同口径直接解释为反向。",
+      "Maximum and average gains are distinct measures. The change does not establish a reversal."
+    ],
+    "version": "v2",
+    "issue": "comparative"
+  },
+  {
+    "key": "10.18653/2026.emnlp-main.1225",
+    "edition": "https://aclanthology.org/2026.emnlp-main.1225/",
+    "ref": "https://aclanthology.org/2026.emnlp-main.1225v2.pdf",
+    "on": "2026-12-15",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "训练和测试数据存在重叠，BBC 困惑度改用过滤后的评估，解释随之调整。",
+      "Filtered BBC perplexity results replace evaluations affected by train–test overlap. Interpretation changed."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/2026.emnlp-main.1717",
+    "edition": "https://aclanthology.org/2026.emnlp-main.1717/",
+    "ref": "https://aclanthology.org/2026.emnlp-main.1717v2.pdf",
+    "on": "2026-12-15",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "重新解释实验 3 后，摘要撤去因果断言，未重跑实验。",
+      "The revision reinterprets Experiment 3 and removes causal language from the abstract without rerunning experiments."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/2026.emnlp-main.2562",
+    "edition": "https://aclanthology.org/2026.emnlp-main.2562/",
+    "ref": "https://aclanthology.org/2026.emnlp-main.2562v2.pdf",
+    "on": "2026-12-03",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "图 1 两条折线的标签对调已纠正，整体影响未说明。",
+      "Two exchanged labels in Figure 1 were corrected. Overall impact remains unassessed."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2024.naacl-long.159",
+    "edition": "https://aclanthology.org/2024.naacl-long.159/",
+    "ref": "https://aclanthology.org/2024.naacl-long.159v2.pdf",
+    "on": "2024-06-19",
+    "kind": "revision",
+    "claim": "format",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "补充致谢并调整文字与图中指代。",
+      "Acknowledgements and wording in the text and figures were edited."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2024.naacl-long.170",
+    "edition": "https://aclanthology.org/2024.naacl-long.170/",
+    "ref": "https://aclanthology.org/2024.naacl-long.170v2.pdf",
+    "on": "2026-03-03",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "结果更新，摘要和正文随之修改。",
+      "The results changed and the abstract and text were revised."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2024.naacl-long.351",
+    "edition": "https://aclanthology.org/2024.naacl-long.351/",
+    "ref": "https://aclanthology.org/2024.naacl-long.351v4.pdf",
+    "on": "2024-12-11",
+    "kind": "revision",
+    "claim": "unknown",
+    "where": [
+      "ACL Anthology 修订记录 v4",
+      "ACL Anthology revision v4"
+    ],
+    "finding": [
+      "公式 3、4 以及相关图文有改动。",
+      "Equations 3 and 4 and the corresponding text and figure were edited."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.18653/v1/2025.naacl-long.382",
+    "edition": "https://aclanthology.org/2025.naacl-long.382/",
+    "ref": "https://aclanthology.org/2025.naacl-long.382v2.pdf",
+    "on": "2026-05-04",
+    "kind": "revision",
+    "claim": "changed",
+    "where": [
+      "ACL Anthology 修订记录 v2",
+      "ACL Anthology revision v2"
+    ],
+    "finding": [
+      "表 4 的 Wasserstein 距离和相关结果说明已更正。",
+      "Wasserstein distances in Table 4 and the associated results text were corrected."
+    ],
+    "limit": [
+      "仅据该版修订说明，未外推至其他实验或版本。",
+      "Limited to the version note. Other experiments and versions are unassessed."
+    ]
+  },
+  {
+    "key": "10.3892/mmr.2019.10191",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/31059049/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/33537797/",
+    "on": "2021-02-04",
+    "kind": "retraction",
+    "claim": "invalid",
+    "where": [
+      "期刊撤稿通知，图 5A 段",
+      "Journal retraction, paragraph on Fig. 5A"
+    ],
+    "finding": [
+      "图 5A 的原图缺失，重复实验结果相反。期刊通知明确该结果关系关键结论，原稿已撤回。",
+      "Original images for Fig. 5A were missing. Repeat experiments gave the opposite result, which the notice links directly to the central conclusions."
+    ],
+    "limit": [
+      "仅限本研究报告的结果。没有可据以填补的更正估计值。",
+      "Applies to the reported study results. No corrected estimate is inferred."
+    ],
+    "notice": "10.3892/mmr.2021.11875",
+    "core": true
+  },
+  {
+    "key": "10.1371/journal.pone.0162198",
+    "edition": "https://doi.org/10.1371/journal.pone.0162198",
+    "ref": "https://doi.org/10.1371/journal.pone.0230469",
+    "on": "2020-03-10",
+    "kind": "correction",
+    "claim": "limited",
+    "where": [
+      "正文比例与表 3",
+      "Ratio in text and Table 3"
+    ],
+    "finding": [
+      "正文的 4/9 改为 1/9，原表和相对风险计算已用正确值。",
+      "The text changes 4/9 to 1/9. The table and risk ratio already used the correct count."
+    ],
+    "limit": [
+      "勘误只确认这些数字，对整体结论的影响仍待核。",
+      "These figures are confirmed. Overall impact remains unassessed."
+    ]
+  },
+  {
+    "key": "10.1371/journal.pone.0157386",
+    "edition": "https://doi.org/10.1371/journal.pone.0157386",
+    "ref": "https://doi.org/10.1371/journal.pone.0159931",
+    "on": "2016-07-19",
+    "kind": "correction",
+    "claim": "format",
+    "where": [
+      "重发说明首段，表 1",
+      "Republication note, Table 1"
+    ],
+    "finding": [
+      "7 月 8 日重发修正表格底纹及草稿内容，7 月 19 日发布通知。",
+      "The July 8 republication fixed table shading and draft material. The notice followed on July 19."
+    ],
+    "limit": [
+      "仅列显示变更，不推断其他差异。",
+      "Only presentation changes are described."
+    ]
+  },
+  {
+    "key": "10.1371/journal.pone.0058088",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/23469145/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/39352894/",
+    "on": "2024-10-01",
+    "kind": "correction",
+    "claim": "resolved",
+    "where": [
+      "编辑更正首句与末段，原关注声明",
+      "Editorial correction, opening and closing paragraphs and prior concern"
+    ],
+    "finding": [
+      "期刊已确认伦理审批疑问得到解决。2024 年更正明确取代 2022 年的关注声明。",
+      "The journal resolved the ethics approval concern. Its 2024 correction supersedes the 2022 expression of concern."
+    ],
+    "limit": [
+      "仅澄清所列审批问题，不扩展到研究效果或其他论文。",
+      "Limited to this approval question, without validating research effects or other papers."
+    ],
+    "notice": "10.1371/journal.pone.0311640",
+    "issue": "ethics"
+  },
+  {
+    "key": "10.1371/journal.pone.0140942",
+    "edition": "https://pubmed.ncbi.nlm.nih.gov/26474296/",
+    "ref": "https://pubmed.ncbi.nlm.nih.gov/32275705/",
+    "on": "2020-04-10",
+    "kind": "correction",
+    "claim": "limited",
+    "where": [
+      "S1 File、图 2B 与 3B，另见图 4B",
+      "S1 File, Figures 2B and 3B, and separate Fig. 4B edits"
+    ],
+    "finding": [
+      "作者就图 2B 和 3B 共用对照作出说明。其他图项与解释变更仍需分别核查。",
+      "The authors explain the shared control for Figures 2B and 3B. Other figure and interpretation changes need separate assessment."
+    ],
+    "limit": [
+      "说明只及相关对照，未见独立排除全部疑问的结论。",
+      "The explanation concerns those controls only. It does not resolve every question independently."
+    ],
+    "notice": "10.1371/journal.pone.0231910"
+  },
+  {
+    "key": "10.1038/s41586-024-07219-0",
+    "edition": "https://doi.org/10.1038/s41586-024-07219-0",
+    "ref": "https://www.nature.com/articles/s41586-025-09726-0",
+    "on": "2025-12-03",
+    "kind": "retraction",
+    "claim": "scope",
+    "where": [
+      "2025 年撤稿说明首段",
+      "Opening of 2025 retraction"
+    ],
+    "finding": [
+      "数据调整后，估计的不确定性增大。撤稿已确认，尚不能据此判断主结果反向。",
+      "Data revisions widened uncertainty. The retraction is confirmed. A reversal of the principal result is not established."
+    ],
+    "limit": [
+      "撤稿理由和此前的表示方式更正分别核对。",
+      "The retraction and earlier presentation changes have separate grounds."
+    ]
+  },
+  {
+    "key": "10.1038/s41586-024-07219-0",
+    "edition": "https://doi.org/10.1038/s41586-024-07219-0",
+    "ref": "https://www.nature.com/articles/s41586-024-07732-2",
+    "on": "2024-06-24",
+    "kind": "correction",
+    "claim": "notation",
+    "where": [
+      "扩展数据表 2 与补表 2–4",
+      "Extended Data Table 2 and Supplementary Tables 2–4"
+    ],
+    "finding": [
+      "2024 年更正涉及百分数表示与参考文献作者。此后论文另有撤稿通知。",
+      "The 2024 correction addresses percentage notation and a cited author. A separate retraction followed."
+    ],
+    "limit": [
+      "该项仅标注已知的表示变化，不能据此解释后续撤稿。",
+      "The notation change alone cannot explain the later retraction."
+    ]
+  }
+];
+// Each finding is evaluated separately, then the paper is counted once in each applicable view.
+function createReader(fields, reviews, rows) {
+  const tabs = ['major', 'pending', 'clarified', 'updates'];
+  const kinds = {
+    reversed: ['A', 'core', 'overturned'],
+    invalid: ['A', 'core', 'overturned'],
+    lost: ['A', 'core', 'unsupported'],
+    risk: ['A', 'potential', 'unresolved'],
+    scope: ['A', 'unknown', 'action'],
+    limited: ['A', 'unknown', 'partial'],
+    access: ['A', 'unknown', 'access'],
+    comparison: ['B', 'material', 'partial'],
+    notation: ['A', 'limited', 'notation'],
+    minor: ['A', 'limited', 'unchanged'],
+    noticeonly: ['A', 'limited', 'notice'],
+    resolved: ['A', 'limited', 'explained'],
+    explained: ['B', 'scope', 'explained'],
+    changed: ['B', 'material', 'revised'],
+    localdata: ['B', 'material', 'unchanged'],
+    format: ['B', 'history', 'version'],
+    unknown: ['B', 'unknown', 'revision'],
+    catalog: ['', 'none', 'citation'],
+    study: ['', 'none', 'background'],
+    institution: ['', 'none', 'report'],
+    retraction: ['C', 'unknown', 'link'],
+    correction: ['C', 'unknown', 'link'],
+    concern: ['C', 'unknown', 'link'],
+    revision: ['C', 'history', 'version'],
+    discussion: ['C', 'unknown', 'discussion'],
+    review: ['C', 'unknown', 'discussion'],
+  };
+  const labels = {
+    core: ['影响主结论', 'Main claim affected'],
+    potential: ['可能影响结果', 'Potential impact'],
+    unknown: ['影响未明', 'Impact unknown'],
+    limited: ['局部更正', 'Local correction'],
+    scope: ['范围已说明', 'Scope clarified'],
+    material: ['实质修订', 'Material revision'],
+    history: ['仅查版本史', 'History only'],
+    none: ['不评影响', 'Not assessed'],
+    overturned: ['原解释已推翻', 'Claim overturned'],
+    unsupported: ['原结论失去支持', 'Support lost'],
+    unresolved: ['仍有疑问', 'Unresolved'],
+    partial: ['仅局部有说明', 'Partial assurance'],
+    action: ['处理已确认', 'Action verified'],
+    access: ['材料受限', 'Access limited'],
+    unchanged: ['结论未变', 'Conclusions unchanged'],
+    notation: ['表示方式已改', 'Notation corrected'],
+    notice: ['仅更正通知', 'Notice only'],
+    explained: ['已有澄清依据', 'Clarified'],
+    revised: ['内容已改', 'Results revised'],
+    version: ['版本记录', 'Version history'],
+    revision: ['差异需核对', 'Scope unassessed'],
+    citation: ['仅收录题录', 'Citation only'],
+    background: ['研究背景', 'Background'],
+    report: ['未归篇通报', 'Standalone notice'],
+    link: ['出版关系已登记', 'Indexed notice'],
+    discussion: ['公开交流定位', 'Discussion link'],
+    A: ['原件明示', 'Direct record'],
+    B: ['版本或回应', 'Version or reply'],
+    C: ['索引定位', 'Index only'],
+    D: ['线索', 'Lead'],
+  };
+  // Decisions apply to one live claim only. No maximum across evidence, impact or time.
+  function route(c) {
+    if (c.closed || c.impact === 'none' || c.impact === 'history' || c.grade === 'C') return '';
+    if (c.fact === 'explained') return 'clarified';
+    if (
+      c.grade === 'A' &&
+      c.core === true &&
+      c.impact === 'core' &&
+      ['overturned', 'unsupported'].includes(c.fact) &&
+      c.direct &&
+      c.current
+    )
+      return 'major';
+    if (
+      ['limited', 'material'].includes(c.impact) &&
+      ['notice', 'unchanged', 'revised', 'notation'].includes(c.fact)
+    )
+      return 'updates';
+    return 'pending';
+  }
+  function responsibility(target, version, decisions = []) {
+    const scoped = decisions.filter(
+      (d) => d.type === '权威决定' && d.target === target && d.version === version && d.scope && d.subject,
+    );
+    return {
+      current: scoped.filter((d) => d.active === true),
+      withdrawn: scoped.filter((d) => d.active === false),
+    };
+  }
+  function latest(records) {
+    const current = new Map(),
+      historical = [];
+    for (const n of [...records].sort((a, b) => (a.on < b.on ? -1 : a.on > b.on ? 1 : 0))) {
+      const issue = (n.version || n.edition) + '|' + (n.issue || n.claim);
+      if (n.closed) {
+        const previous = current.get(issue);
+        if (previous) historical.push(previous);
+        current.delete(issue);
+        historical.push(n);
+        continue;
+      }
+      if (n.impact === 'history') {
+        historical.push(n);
+        continue;
+      }
+      const prev = current.get(issue);
+      if (prev) {
+        if (prev.on === n.on) throw Error('Resolve same-date conflict');
+        historical.push(prev);
+      }
+      current.set(issue, n);
+    }
+    return { current: [...current.values()], historical };
+  }
+  const bySource = new Map(),
+    keys = new Set(),
+    locators = new Map();
+  for (const n of reviews) {
+    if (!bySource.has(n.edition)) bySource.set(n.edition, []);
+    bySource.get(n.edition).push(n);
+  }
+  const topics = [],
+    names = new Map(),
+    rules = [];
+  const add = (id, z, e, alias, parent) => {
+    const x = { id, z, e, parent, bit: 1 << topics.length, alias };
+    topics.push(x);
+    names.set(id, x);
+    return x;
+  };
+  for (const [id, z, e, a, sub] of fields) {
+    const p = add(id, z, e, a, '');
+    for (const [key, zh, en, aka, expr, venue] of sub) {
+      const f = add(key, zh, en, aka, id);
+      rules.push({ p, f, rx: new RegExp('\\b(?:' + expr + ')\\b', 'i'), venue: venue?.split('|') || [] });
+    }
+  }
+  if (topics.length > 30 || names.size !== topics.length) throw Error('Field capacity');
+  const key = (r) => (r.d ? r.d.toLowerCase() : r.f || r.u);
+  const mask = new Int32Array(rows.length),
+    detail = new Map(),
+    masks = new Uint8Array(rows.length);
+  let reviewsFound = 0;
+  function basis(r) {
+    if (r.k === 'institution' || /^DOI\s/i.test(r.t)) return [];
+    return rules.flatMap(({ p, f, rx, venue }) => {
+      const hit = r.t.match(rx)?.[0],
+        source = venue.includes(r.v);
+      return hit || source ? [{ p, f, hit, source: source ? r.v : '' }] : [];
+    });
+  }
+  const claim = (code, more = {}) => {
+    const [grade, impact, fact] = kinds[code];
+    const c = { code, grade, impact, fact, ...more };
+    c.tab = route(c);
+    return c;
+  };
+  const fallback = Object.fromEntries(Object.keys(kinds).map((k) => [k, [claim(k)]]));
+  const claims = (id) => detail.get(id) || fallback[rows[id].k];
+  const namesFor = (id) => topics.filter((f) => mask[id] & f.bit);
+  const sourceFor = (r, c) => {
+    if (c.notice) return 'https://doi.org/' + c.notice;
+    return c.ref || r.l?.at(-1)?.[2] || r.u;
+  };
+  const date = (r, c) =>
+    c.on || (r.l?.find((n) => n[0] === 'snapshotReview') ? '' : r.l?.at(-1)?.[1] || r.o || r.p || r.y);
+  for (const [id, r] of rows.entries()) {
+    if (keys.has(key(r))) throw Error('Unresolved duplicate ' + key(r));
+    keys.add(key(r));
+    for (const x of basis(r)) mask[id] |= x.f.bit | x.p.bit;
+    if (!mask[id]) mask[id] = names.get('other').bit;
+    const records = bySource.get(r.u);
+    if (records) {
+      const live = latest(records).current,
+        current = [];
+      for (const n of records) {
+        const ln = r.l.find((l) => l[2] === n.ref && l[1] === n.on && l[0] === n.kind);
+        if (key(r) !== (r.d ? n.key.toLowerCase() : n.key) || !ln || (n.notice && ln[4] !== n.notice))
+          throw Error('Evidence mismatch ' + n.key);
+        if (!n.finding && n.core && !n.version) throw Error('Missing reviewed statement');
+        const direct = ['retraction', 'correction', 'concern', 'noticeCorrection'].includes(n.kind);
+        const c = claim(n.claim, { ...n, direct, current: !n.closed });
+        if (n.core && c.tab !== 'major' && !n.closed) throw Error('Inconsistent core claim');
+        if (
+          n.core &&
+          (!n.limit?.every(Boolean) || !n.where?.every(Boolean) || !n.finding?.every(Boolean) || !r.d)
+        )
+          throw Error('Missing scope or evidence');
+        reviewsFound++;
+        if (live.includes(n)) current.push(c);
+        if (n.replacement) locators.set(n.replacement.doi.toLowerCase(), id);
+      }
+      if (current.length) detail.set(id, current);
+    }
+    for (const c of claims(id)) if (c.tab) masks[id] |= 1 << tabs.indexOf(c.tab);
+  }
+  if (reviewsFound !== reviews.length) throw Error('Orphaned editorial reference');
+  for (const d of locators.keys())
+    if (keys.has(d)) throw Error('Replacement must be reconciled before counting');
+  function includes(id, tab) {
+    return tab === 'all' || !!(masks[id] & (1 << tabs.indexOf(tab)));
+  }
+  function fieldTest(selected, how) {
+    const q = selected.reduce((a, k) => a | names.get(k).bit, 0);
+    return (id) => !q || (how === 'every' ? (mask[id] & q) === q : !!(mask[id] & q));
+  }
+  return {
+    tabs,
+    latest,
+    responsibility,
+    keys,
+    key,
+    topics,
+    names,
+    namesFor,
+    mask,
+    detail,
+    masks,
+    labels,
+    claims,
+    includes,
+    fieldTest,
+    basis,
+    sourceFor,
+    date,
+    locators,
+    route,
+  };
+}
+if (typeof module !== 'undefined') module.exports = createReader;
+
 const $ = (q) => document.querySelector(q),
   esc = (x) =>
     String(x ?? '').replace(
@@ -1094,6 +4026,11 @@ const stamp = '2026-12-23',
   };
 const defaults = {
     lookup: 'archive',
+    fields: [],
+    how: 'any',
+    tab: 'major',
+    grade: '',
+    impact: '',
     q: '',
     kind: '',
     year: '',
@@ -1149,26 +4086,30 @@ const normal = (x) =>
   erratum = (r) => r.l?.find((n) => n[0] === 'noticeCorrection'),
   timeline = (r) => (r.l || []).filter((n) => n[0] !== 'snapshotReview'),
   dates = (r) =>
-    [
-      r.o &&
-        (r.k === 'institution' ? t('通报记录', 'Notice record') : t('原文', 'Published')) + ' ' + r.o,
-      r.p && t('预印本 ', 'Preprint ') + r.p,
-      r.l?.length &&
-        (rb(r)
-          ? t('ReviewBench 快照上传日 ', 'ReviewBench snapshot uploaded ') + r.l[0][1]
-          : erratum(r)
-            ? r.l.map((n) => tr(roles[n[0]]) + ' ' + n[1]).join(' / ')
-            : t('相关材料 ', 'Linked material ') +
-              [...new Set(r.l.map((n) => n[1]))].sort().join(' / ')),
-      t('索引 ', 'Index ') + r.y,
-    ]
-      .filter(Boolean)
-      .join(' · ');
+    hasDateNote(r)
+      ? editionDates(r)
+      : [
+          r.o && (r.k === 'institution' ? t('通报记录', 'Notice record') : t('原文', 'Published')) + ' ' + r.o,
+          r.p && t('预印本 ', 'Preprint ') + r.p,
+          r.l?.length &&
+            (rb(r)
+              ? t('ReviewBench 快照上传日 ', 'ReviewBench snapshot uploaded ') + r.l[0][1]
+              : erratum(r)
+                ? r.l.map((n) => tr(roles[n[0]]) + ' ' + n[1]).join(' / ')
+                : t('相关材料 ', 'Linked material ') + [...new Set(r.l.map((n) => n[1]))].sort().join(' / ')),
+          t('索引 ', 'Index ') + r.y,
+        ]
+          .filter(Boolean)
+          .join(' · ');
 const safeText = (v) =>
-  v.replace(/[^\s,，;；<>]+@[^\s,，;；<>]+|(?:file:\/\/|[A-Za-z]:[\\/])[^\r\n]+/g, '[…]');
+  v.replace(/[^\s,，;；<>]+@[^\s,，;；<>]+|(?:file:\/\/|(?<![a-zA-Z0-9])[A-Za-z]:[\\/])[^\r\n]+/g, '[…]');
 function scope() {
   return [
     tr(modes[state.lookup]),
+    ...scopePairs(),
+    archiveNotice() ? t('独立通报', 'Standalone reports') : tr(headings[state.tab]),
+    state.grade && impactLabel(state.grade === 'none' ? '' : state.grade),
+    state.impact && impactLabel(state.impact),
     safeText(state.q) || t('不限关键词', 'All terms'),
     state.kind && tr(types[state.kind]),
     state.venue,
@@ -1184,20 +4125,37 @@ function match() {
   const { lookup, kind, venue, year, corr, exact } = state,
     org = isOrg(),
     author = lookup === 'authors',
-    q = normal(state.q).replace(/^https?:\/\/(dx\.)?doi.org\//, ''),
-    num = q.match(/(?:^#|\s+#?)(\d{1,7})$/),
-    term = num ? q.slice(0, num.index).trim() : q;
-  const aliases = (!exact && term
-    ? data.aliases.find((a) => a.some((n) => normal(n) === term))
-    : null
-  )?.map(normal) || [term];
+    q = normal(state.q).replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/, '');
+  // A literal title takes priority over a suffix that resembles a submission number.
+  const exactDOI = q.startsWith('10.') && reader.keys.has(q);
+  const numbered = !exactDOI && /\d$/.test(q) && rows.some((r) => normal(r.t) === q);
+  const tagged = !numbered && q.match(/(?:^|\s+)#(\d{1,7})$/);
+  const prefix = tagged ? q.slice(0, tagged.index).trim() : q;
+  const meeting = !numbered && prefix.match(/^([^ ]+)\s+((?:19|20)\d{2})$/);
+  const eventYear = meeting && venues.some((v) => normal(v) === meeting[1]) ? meeting : null;
+  const suffix = !tagged && !numbered && !eventYear && !org && q.match(/\s+(\d{1,7})$/);
+  const name = suffix && q.slice(0, suffix.index).trim();
+  const byName =
+    name &&
+    rows.some((r) => r.n === suffix[1] && (normal(r.v) === name || r.a?.some((a) => normal(a).includes(name))));
+  const num = tagged || (byName ? suffix : null);
+  const term = eventYear ? '' : byName ? name : prefix;
+  const version = term.match(
+    /^(?:(?:10[.]48550[\/]arxiv[.]|arxiv:|https?:[\/][\/]arxiv[.]org[\/]abs[\/]))?(2307[.]12037)v[123]$/,
+  );
+  const aliases = (!exact && term ? data.aliases.find((a) => a.some((n) => normal(n) === term)) : null)?.map(
+    normal,
+  ) || [term];
   const found = [],
     yearType = org ? 'index' : state.basis;
   for (const [id, r] of rows.entries()) {
     if (
+      (exactDOI && normal(r.d) !== q) ||
+      archiveNotice() !== (r.k === 'institution') ||
       (kind && r.k !== kind) ||
       (venue && r.v !== venue) ||
       (num && r.n !== num[1]) ||
+      (eventYear && (normal(r.v) !== eventYear[1] || r.y !== eventYear[2])) ||
       (corr && !r.c) ||
       (org && !r.w) ||
       (author && !r.a) ||
@@ -1216,7 +4174,8 @@ function match() {
       )
     )
       continue;
-    let hits = [];
+    let hits = [],
+      matchUnit = '';
     if (org || author || corr || state.city || (term && lookup === 'archive')) {
       for (let j = 0; j < (r.a?.length || 0); j++) {
         if (
@@ -1228,11 +4187,9 @@ function match() {
           unitMatch =
             !!term &&
             !author &&
-            r.w?.[j].some((u) =>
-              aliases.some((x) => (exact ? normal(u) === x : normal(u).includes(x))),
-            );
-        if (same || unitMatch || (!term && (corr || (org && r.w[j].length) || state.city)))
-          hits.push(j + 1);
+            r.w?.[j].find((u) => aliases.some((x) => (exact ? normal(u) === x : normal(u).includes(x))));
+        if (!hits.length && !same && unitMatch) matchUnit = unitMatch;
+        if (same || unitMatch || (!term && (corr || (org && r.w[j].length) || state.city))) hits.push(j + 1);
       }
     }
     if (term && !hits.length) {
@@ -1245,18 +4202,22 @@ function match() {
           r.u,
           r.f,
           r.n,
+          r.lab && r.u.replace(/v[1-9]$/, '').replace('https://arxiv.org/abs/', 'arxiv:'),
           r.h,
           r.lab && 'LK99 LK-99 ' + r.lab.title.join(' '),
           ...types[r.k],
         ].some((x) => x && normal(x).includes(term)) &&
+        !(version && normal(r.d) === '10.48550/arxiv.' + version[1]) &&
+        reader.locators.get(term) !== id &&
+        !reader.detail.get(id)?.some((c) => [...c.finding, ...c.where].some((s) => normal(s).includes(term))) &&
         !r.l?.some((n) => n.slice(2).some((x) => normal(x).includes(term)))
       )
         continue;
     }
     if (org && !hits.length) continue;
-    found.push({ id, hits });
+    if (inBand(id, 'all')) found.push({ id, hits, matchUnit, matchTerm: term });
   }
-  results = found;
+  universe = found;
 }
 const iconLabel = (icn, z, e) => ic(icn) + t(z, e),
   settings = () =>
@@ -1272,110 +4233,8 @@ const opt = (key, val, label) =>
 function select(key, label, choices, all = true) {
   return `<label>${label}<select data-filter="${key}" class="${state[key] && state[key] !== 'any' ? 'active' : ''}">${all ? opt(key, '', t('全部', 'All')) : ''}${choices.map((x) => (Array.isArray(x) ? opt(key, ...x) : opt(key, x, x))).join('')}</select></label>`;
 }
-function header() {
-  document.documentElement.lang = en ? 'en' : 'zh-CN';
-  document.title = t('学术查证 · 研究档案检索', 'Academic Evidence · Research index');
-  $('.skip').textContent = t('跳到结果', 'Skip to results');
-  $('.hero').ariaLabel = t('检索档案', 'Search records');
-  $('#header').innerHTML =
-    `<div class="wrap top">${btn('reset', logo + t('学术查证', 'Academic Evidence'), 'brand')}<nav>${btn('reset', iconLabel('search', '检索', 'Search'))}${btn('graph', iconLabel('graph', '关系图谱', 'Graph'))}${btn('map', iconLabel('globe', '地图', 'Map'))}${btn('about', iconLabel('book', '说明与来源', 'Sources'))}</nav><div class="actions">${settings()}</div></div>`;
-  $('h1').textContent = t('研究档案检索', 'Research index');
-  $('#catalogNote').innerHTML = `<b>${fmt(rows.length)}</b> ${t('条记录', 'records')}<br> · ${stamp}`;
-  $('#searchModes').innerHTML = Object.entries(modes)
-    .map(([k, v]) => btn('find:' + k, tr(v), '', pressed(state.lookup === k)))
-    .join('');
-  $('#q').value = state.q;
-  $('#q').placeholder = isOrg()
-    ? t('输入机构原名、中文名或缩写', 'Institution or alias')
-    : state.lookup === 'authors'
-      ? t('姓名或姓名加投稿号', 'Author name and optional submission number')
-      : t('题名、DOI、机构、作者或原始链接', 'Title, DOI, affiliation, author or URL');
-  $('#q').ariaLabel = tr(modes[state.lookup]);
-  $('#searchIcon').innerHTML = ic('search', 21);
-  $('#searchIcon').ariaLabel = t('关键词', 'Keywords');
-  $('#search .primary').textContent = t('检索', 'Search');
-  $('#guides').innerHTML =
-    btn('interview', iconLabel('cap', '选择导师 · 面谈', 'Interview')) +
-    btn('cv', iconLabel('file', '核验履历', 'Check CV')) +
-    btn('lab', iconLabel('chart', '技术尽调', 'Due diligence')) +
-    btn('demo', iconLabel('book', '虚构演示', 'Fictional demo'));
-  $('#filters').innerHTML = `<div class="wrap"><div class="bar">${select(
-    'kind',
-    t('记录类型', 'Record type'),
-    Object.entries(types)
-      .filter(
-        ([k]) =>
-          !(k === 'institution' && ['authors', 'institutions', 'papers'].includes(state.lookup)) &&
-          !(state.lookup === 'events' && ['catalog', 'study'].includes(k)),
-      )
-      .map(([k, v]) => [k, tr(v)]),
-  )}${select('venue', t('会议或来源', 'Venue or source'), venues)}${
-    isOrg()
-      ? ''
-      : select(
-          'basis',
-          t('年份口径', 'Year basis'),
-          Object.entries(bases).map(([k, v]) => [k, tr(v)]),
-          false,
-        )
-  }${select('year', isOrg() ? indexLabel() : t('年份', 'Year'), years)}${select('corr', t('署名角色', 'Byline role'), [['1', t('仅通讯', 'Correspondents only')]])}${isOrg() ? select('exact', t('机构全称', 'Affiliation'), [['1', t('精确匹配', 'Exact match')]]) : ''}${btn('clear', iconLabel('reset', '重置', 'Reset'))}</div>${isOrg() ? '<div class="caveat">' + orgHelp() + '</div>' : ''}</div>`;
-  $('#footer').innerHTML =
-    '<p>' +
-    policyLink() +
-    '</p>' +
-    `<div class="pair"><span>Academic Evidence · ${stamp}</span>${btn('about', t('覆盖、来源与许可', 'Coverage, sources and licences'))}</div><small>${caution()} ${t('资料随页面提供。仅主动打开原链时访问外站。', 'Data is embedded. External sites open only on request.')}</small>`;
-}
 const tags = (r) =>
   `<div class="tags"><span class="tag ${r.k}">${topic(r)}</span><b>${esc(venue(r))}</b><span>${r.y}</span>${r.d ? '<span>' + esc(r.d) + '</span>' : ''}</div>`;
-function pick(id) {
-  return btn(
-    'pick:' + id,
-    ic(basket.has(id) ? 'check' : 'bookmark') +
-      (basket.has(id) ? t('已选', 'Selected') : t('加入清单', 'Select')),
-    '',
-    pressed(basket.has(id)),
-  );
-}
-function detailTools(id) {
-  return (
-    btn('detail:' + id, t('署名与证据', 'Bylines & sources')) +
-    btn('graph:' + id, iconLabel('graph', '图谱', 'Graph')) +
-    (rows[id].k === 'institution'
-      ? ''
-      : pick(id) + btn('interview:' + id, iconLabel('cap', '面谈', 'Interview'))) +
-    btn('csv:' + id, t('本篇 CSV', 'Record CSV'))
-  );
-}
-function card({ id, hits }) {
-  const r = rows[id],
-    preview = hits.length
-      ? hits
-          .slice(0, 6)
-          .map((i) => position(r, i))
-          .join(' · ')
-      : allNames(r).slice(0, 5).join(' · ');
-  return `<article class="card">${tags(r)}<h2>${btn('detail:' + id, esc(r.t))}</h2>${r.lab ? '<b>' + esc(tr(r.lab.title)) + '</b>' : ''}${preview ? '<div class="by">' + (hits.length ? '<mark>' + t('相关署名位置', 'Matching positions') + '</mark> ' : '') + esc(preview) + (hits.length > 6 || (!hits.length && allNames(r).length > 5) ? ' …' : '') + '</div>' : ''}<div class="small">${esc(dates(r))}</div>${erratum(r) || rb(r) ? '<div class="note">' + categoryNote(r) + '</div>' : ''}<div class="group">${detailTools(id)}</div></article>`;
-}
-function render() {
-  const current = results.slice(page * 10, page * 10 + 10),
-    total = results.length,
-    n = Math.ceil(total / 10),
-    list = Object.keys(types)
-      .map((k) => [k, results.reduce((acc, x) => acc + (rows[x.id].k === k), 0)])
-      .filter((x) => x[1]);
-  $('#output').innerHTML =
-    `<div class="grid"><div class="clip"><div class="pair line"><h2>${fmt(total)} ${t('条结果', 'results')}</h2><div class="group">${btn('interview', iconLabel('cap', '面谈清单', 'Interview list') + ' (' + basket.size + ')')}${btn('export', ic('files') + t(total ? '导出结果' : '零命中说明', total ? 'Export CSV' : 'No-match report'))}</div></div><div class="footnote">${esc(scope())} ${state.city ? btn('uncity', t('清除城市', 'Remove city')) : ''}</div>${total ? current.map(card).join('') + `<div class="pair page">${btn('prev', t('上一页', 'Previous'), '', page ? '' : 'disabled')}<span>${page + 1} / ${fmt(n)}</span>${btn('next', t('下一页', 'Next'), '', page + 1 < n ? '' : 'disabled')}</div>` : `<div class="steps"><h3>${intro()}</h3><p>${tr(mentorNoMatch)}</p>${isOrg() ? '<p>' + orgHelp() + '</p>' : ''}</div>`}</div><aside><section class="flow"><h3>${t('查证边界', 'Reading these records')}</h3><p>${caution()}</p><small>${t('论文与通报按记录计数，不能据此统计责任人。', 'Counts refer to records. They do not count people.')}</small><div class="group">${btn('about', t('来源与许可', 'Sources & licences'))}${btn('map', iconLabel('globe', '查看地图', 'Map'))}</div></section><section><h3>${t('当前结果分类', 'Current results')}</h3>${list.map(([k, n]) => btn('type:' + k, '<span>' + tr(types[k]) + '</span><b>' + fmt(n) + '</b>', 'metric')).join('')}</section><section><h3>${t('从真实论文开始', 'Explore the records')}</h3>${['Min Zhang 4704', 'Quira Zeidan', 'Sunrise Technology Inc.', 'LK-99'].map((s, i) => btn('query:' + i, esc(s) + ic('arrow'), 'metric')).join('')}</section></aside></div>`;
-}
-function search(reset = true) {
-  if (reset) {
-    page = 0;
-    basket.clear();
-  }
-  match();
-  header();
-  render();
-}
-
 const by4 = 'https://creativecommons.org/licenses/by/4.0/',
   policyURL = 'https://www.ncbi.nlm.nih.gov/home/about/policies/',
   policyTitle = () => t('NCBI 版权声明与免责声明', 'NCBI Copyright Notice and Disclaimer'),
@@ -1484,7 +4343,12 @@ const sourceTag = (n) =>
     [tr(roles[n[0]]), n[0] === 'noticeCorrection' ? t('对象 ', 'Target ') + n[3] : sourceTag(n), n[4]]
       .filter(Boolean)
       .join(' · '),
-  noteText = (n) => [n[1], noteLabel(n), n[2]].join(' · ');
+  noteText = (n) =>
+    [
+      (n[4] === '10.3892/mmr.2021.11875' ? t('通知索引日 ', 'Indexed notice date ') : '') + n[1],
+      noteLabel(n),
+      n[2],
+    ].join(' · ');
 function rights(r) {
   return (
     '<p class="footnote">' +
@@ -1500,7 +4364,7 @@ const refs = (r) =>
     .map(([u, name]) => link(u, name))
     .join(
       '',
-    )}</div>${(r.l || []).map((n) => `<div class="ref"><time>${esc(n[1])}</time>${link(n[2], noteLabel(n) + ' · ' + new URL(n[2]).hostname)}</div>`).join('')}${rights(r)}`;
+    )}</div>${(r.l || []).map((n) => `<div class="ref"><time>${n[4] === '10.3892/mmr.2021.11875' ? t('索引 ', 'Indexed ') : ''}${esc(n[1])}</time>${link(n[2], noteLabel(n) + ' · ' + new URL(n[2]).hostname)}</div>`).join('')}${rights(r)}`;
 const titleBlock = (r) =>
   tags(r) +
   `<h2>${esc(r.t)}</h2><div class="small">${esc(dates(r))}</div><div class="note">${categoryNote(r)} ${caution()}</div>`;
@@ -1508,8 +4372,18 @@ const hitsFor = (id) => results.find((x) => x.id === id)?.hits || [];
 function detail(id) {
   const r = rows[id],
     hits = hitsFor(id);
+  if (r.k === 'institution') return '<h2>' + esc(r.t) + '</h2>' + noticeFacts(r) + detailTools(id) + rights(r);
   return (
-    titleBlock(r) +
+    (reader.claims(id).length > 1
+      ? tags(r) + '<h2>' + esc(r.t) + '</h2><div class="small">' + esc(dates(r)) + '</div>'
+      : titleBlock(r)) +
+    itemContext(id) +
+    paperFacts(id) +
+    '<details><summary>' +
+    t('领域归类依据', 'Field rationale') +
+    '</summary>' +
+    esc(fieldBasis(id)) +
+    '</details>' +
     `<div class="group">${detailTools(id)}${r.lab ? btn('lab', t('技术尽调', 'Due diligence')) : ''}${r.z ? btn('map:' + id, t('本篇地图', 'Map this paper')) : ''}</div><h3>${t('按原序核对署名', 'Byline in source order')} · ${allNames(r).length}</h3><small>${t('高亮表示相关位置。仅明示通讯者加注，空白不表示没有关联。', 'Highlights indicate matching positions. Only explicit correspondents are marked. Missing fields are inconclusive.')}</small><div>${
       allNames(r)
         .map(
@@ -1525,9 +4399,10 @@ function detail(id) {
   );
 }
 function graph(id) {
-  if (id == null) return '<p>' + intro() + '</p>';
-  const r = rows[id],
-    nodes = [
+  if (id == null) return '<p>' + emptyReason() + '</p>';
+  const r = rows[id];
+  if (r.k === 'institution') return noticeFacts(r) + rights(r);
+  const nodes = [
       [t('来源', 'Source'), r.v, r.u],
       ...(r.a ? [[t('署名', 'Byline'), r.a.length + ' ' + t('个位置', 'positions'), r.h || r.u]] : []),
       ...(r.f ? [[t('论坛', 'Forum'), r.f, r.f]] : []),
@@ -1572,9 +4447,7 @@ function mapPanel(id) {
     }
     total += +here;
   }
-  const cities = [...groups.keys()]
-      .map(city)
-      .sort((a, b) => groups.get(b[0]).size - groups.get(a[0]).size),
+  const cities = [...groups.keys()].map(city).sort((a, b) => groups.get(b[0]).size - groups.get(a[0]).size),
     center = zoom && city(zoom),
     left = center ? Math.max(0, Math.min(300, center[5] + 150)) : 0,
     top = center ? Math.max(0, Math.min(150, 75 - center[4])) : 0;
@@ -1662,10 +4535,7 @@ function about() {
         'The 2026-12-22 index from The Center for Scientific Integrity and Crossref was used for cross-checking. Only publisher-deposited or reciprocal PubMed links are indexed.',
       ),
       ['Crossref', 'https://www.crossref.org/documentation/retrieve-metadata/'],
-      [
-        'Retraction Watch',
-        'https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/',
-      ],
+      ['Retraction Watch', 'https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/'],
     ],
     [
       t('出版题录与单位', 'Proceedings and affiliations'),
@@ -1686,8 +4556,8 @@ function about() {
     [
       t('原始材料', 'Original sources'),
       t(
-        'PLOS、Nature、eLife、期刊讨论和 GitHub 仅列元数据及原链。LK-99 的双语说明为独立整理。机构通报按文件号回查。',
-        'PLOS, Nature, eLife, journal exchanges and GitHub are indexed as links and metadata. LK-99 notes are independently written. Check official notices by document number.',
+        '索引保留元数据及原链。所列变化和依据为独立核对摘要，未转载论文或讨论正文。机构通报按文件号回查。',
+        'Links and metadata are supplemented by independent summaries. Paper and discussion text is not reproduced. Check official notices by document number.',
       ),
       ['arXiv', 'https://info.arxiv.org/help/api/tou.html'],
       ['GitHub', 'https://docs.github.com/en/site-policy/github-terms/github-terms-of-service'],
@@ -1725,15 +4595,24 @@ const txt = (name, lines) => download(name, [lines.join('\r\n')]),
       })
       .join(',') + '\r\n';
 function exportCSV(id) {
-  const lines = id == null ? results : [{ id, hits: hitsFor(id) }];
+  const lines = id == null ? results : [results.find((x) => x.id === id) || { id, hits: [] }];
   if (!lines.length)
     return txt('no-results', [
       stamp,
       scope(),
-      intro(),
+      emptyReason(),
+      ...(counts.all && !archiveNotice()
+        ? [
+            t(
+              '当前栏 0 篇。点“查看全部”可保留条件查看匹配论文。',
+              '0 in this section. Choose All papers to view matches with the same filters.',
+            ),
+          ]
+        : []),
+      ...(counts.all && !archiveNotice() && availableBands() ? [availableBands()] : []),
+      ...scopeNumbers(),
       isOrg() ? orgHelp() : '',
-      tr(mentorNoMatch),
-      caution(),
+      archiveNotice() ? t('请核对通报原件。', 'Consult the original notice.') : caution(),
     ]);
   const titles = t(
     [
@@ -1787,10 +4666,16 @@ function exportCSV(id) {
       'Sources and licences',
     ],
   );
-  let buffer = rowCSV(titles);
+  let buffer = rowCSV([...titles, ...tr(exportHeaders)]);
   const parts = [],
-    s = scope(),
-    kind = id == null ? t('整组结果', 'Results') : t('本篇核对单', 'Whole record');
+    s = [scope(), ...scopeNumbers(), t('本次导出行数 ', 'Rows exported ') + fmt(lines.length)].join(' · '),
+    kind = archiveNotice()
+      ? id == null
+        ? t('匹配通报', 'Matching notices')
+        : t('单份通报', 'Single notice')
+      : id == null
+        ? t('整组结果', 'Results')
+        : t('本篇核对单', 'Whole record');
   for (const x of lines) {
     const r = rows[x.id];
     buffer += rowCSV([
@@ -1804,21 +4689,39 @@ function exportCSV(id) {
       r.d,
       r.o,
       r.p,
-      timeline(r)
-        .map((n) => n[1])
-        .join(' | '),
+      hasDateNote(r)
+        ? noticeDates(r)
+        : matchingMaterials(x.id)
+            .filter((n) => n[0] !== 'snapshotReview')
+            .map((n) => n[1])
+            .join(' | '),
       r.y,
       r.u,
       r.f,
       byline(r).join(' | '),
       x.hits.join(', '),
-      x.hits.length ? (state.q ? t('检索条件', 'Search match') : t('仅按范围列出', 'Scope only')) : '',
+      x.hits.length
+        ? state.q
+          ? x.matchUnit
+            ? t('单位命中', 'Affiliation match')
+            : t('署名命中', 'Byline match')
+          : t('仅按范围列出', 'Scope only')
+        : '',
       r.c?.join(', '),
       r.h,
-      r.l?.map(noteText).join(' | '),
-      categoryNote(r),
-      caution() + (isOrg() ? ' ' + orgHelp() : ''),
+      matchingMaterials(x.id).map(noteText).join(' | '),
+      r.k === 'institution'
+        ? impactNote(r, reader.claims(x.id)[0])
+        : reader.claims(x.id).length > 1
+          ? currentClaims(x.id)
+              .map((c) => impactNote(r, c))
+              .join(' | ')
+          : categoryNote(r),
+      r.k === 'institution'
+        ? responsibilityText(r, reader.claims(x.id)[0])
+        : caution() + (isOrg() ? ' ' + orgHelp() : ''),
       credit(r),
+      ...exported(x.id),
     ]);
     if (buffer.length > 262144) {
       parts.push(buffer);
@@ -1837,6 +4740,7 @@ const subTitle = (r) =>
       dates(r),
       categoryNote(r),
       ...refer(r).map((a) => a[0]),
+      ...exported(rows.indexOf(r)),
       ...(r.l || []).map(noteText),
       credit(r),
     ].filter(Boolean),
@@ -1960,10 +4864,7 @@ const steps = () => [
     t('投稿编号与会议、届次是否一致？', 'Do submission number, venue and year agree?'),
     t('录用是否有独立决定记录？', 'Is there a separate acceptance decision?'),
     t('发表版本与日期是否可回查？', 'Are the published version and date traceable?'),
-    t(
-      '姓名、署名位次与单位能否区分同名者？',
-      'Do position and affiliation distinguish same-name authors?',
-    ),
+    t('姓名、署名位次与单位能否区分同名者？', 'Do position and affiliation distinguish same-name authors?'),
     t('个人贡献是否有具体证据？', 'Is individual contribution documented?'),
   ],
   answers = () => [
@@ -1989,8 +4890,7 @@ function cv() {
             (q, i) =>
               `<label class="pair">${q}<select data-cv="${id}:${i}">${answers()
                 .map(
-                  (a, k) =>
-                    `<option value="${k}" ${checks.get(id)[i] === k ? 'selected' : ''}>${a}</option>`,
+                  (a, k) => `<option value="${k}" ${checks.get(id)[i] === k ? 'selected' : ''}>${a}</option>`,
                 )
                 .join('')}</select></label>`,
           )
@@ -2015,10 +4915,7 @@ function saveCV() {
   ]);
 }
 const sampleKeys = () =>
-    t(
-      ['样品', '条件', '电阻', '磁性', '定位'],
-      ['Sample', 'Conditions', 'Resistance', 'Magnetism', 'Locator'],
-    ),
+    t(['样品', '条件', '电阻', '磁性', '定位'], ['Sample', 'Conditions', 'Resistance', 'Magnetism', 'Locator']),
   sampleLines = (item) => item.map((x, i) => sampleKeys()[i] + ' · ' + tr(x)),
   labLimit = () =>
     t(
@@ -2061,6 +4958,13 @@ function show(key, id) {
   pop = key;
   active = id;
   const label = {
+    fields: ['选择领域', 'Choose fields'],
+    filters: ['筛选结果', 'Filter results'],
+    theme: ['外观', 'Appearance'],
+    tools: ['更多工具', 'More tools'],
+    resultsMenu: ['当前结果', 'Current results'],
+    statistics: ['当前结果统计', 'Statistics'],
+    rules: ['分级依据', 'Classification'],
     about: ['说明与来源', 'Sources and licences'],
     detail: ['记录详情', 'Record'],
     graph: ['关系图谱', 'Evidence graph'],
@@ -2070,7 +4974,24 @@ function show(key, id) {
     lab: ['技术尽调', 'Due diligence'],
     demo: ['虚构演示', 'Fictional demo'],
   }[key];
-  const body = { about, detail, graph, map: mapPanel, cv, interview, lab: labPage, demo }[key](id);
+  modal.dataset.panel = key;
+  const body = {
+    fields: fieldDialog,
+    filters: filtersPanel,
+    tools: toolsPanel,
+    theme: themePanel,
+    resultsMenu: resultsActions,
+    statistics: statsPanel,
+    rules: rulesPanel,
+    about,
+    detail,
+    graph,
+    map: mapPanel,
+    cv,
+    interview,
+    lab: labPage,
+    demo,
+  }[key](id);
   modal.innerHTML = `<div class="pair tools"><h2 id="dialog-title">${tr(label)}</h2><div class="actions">${settings()}${btn('close', ic('close', 20), '', `aria-label="${t('关闭', 'Close')}"`)}</div></div><div class="pane">${body}</div>`;
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
@@ -2091,25 +5012,40 @@ document.addEventListener('click', (e) => {
   if (!control || !rows) return;
   const [key, arg, i, j] = control.dataset.act.split(':'),
     id = arg == null ? undefined : Number(arg);
+  if (extraAction(key, arg, i, id)) return;
   switch (key) {
     case 'close':
       modal.close();
       break;
     case 'language':
-      en = !en;
-      header();
-      render();
-      if (modal.open) redraw();
+      {
+        const anchor = document.elementFromPoint(innerWidth / 2, innerHeight * 0.35)?.closest('.entry'),
+          y = anchor?.getBoundingClientRect().top,
+          query = $('#q').value;
+        en = !en;
+        header();
+        $('#q').value = query;
+        render();
+        if (modal.open) redraw();
+        else if (anchor) {
+          const a = document.querySelector('[data-id="' + anchor.dataset.id + '"]');
+          if (a) window.scrollBy(0, a.getBoundingClientRect().top - y);
+        }
+      }
       break;
     case 'reset':
+      student = false;
+      returnPoint = null;
       go({});
       break;
     case 'clear':
-      go({ lookup: state.lookup });
+      returnPoint = null;
+      go({});
       break;
     case 'find':
-      go({ lookup: arg, q: $('#q').value.trim() });
-      $('#q').focus();
+      remember();
+      go({ lookup: arg, q: $('#q').value.trim(), tab: 'all', fields: state.fields, how: state.how });
+      if (!state.q) $('#q').focus();
       break;
     case 'type':
       state.kind = arg;
@@ -2122,13 +5058,23 @@ document.addEventListener('click', (e) => {
       });
       break;
     case 'author':
-      go({ lookup: 'authors', q: rows[id].a[i] });
+      remember();
+      go({ lookup: 'authors', q: rows[id].a[i], tab: 'all', fields: state.fields, how: state.how });
       break;
     case 'unit':
-      go({ lookup: 'institutions', q: rows[id].w[i][j], exact: '1' });
+      remember();
+      go({
+        lookup: 'institutions',
+        q: rows[id].w[i][j],
+        exact: '1',
+        tab: 'all',
+        fields: state.fields,
+        how: state.how,
+      });
       break;
     case 'prev':
     case 'next':
+      expanded = null;
       page += key === 'next' ? 1 : -1;
       render();
       $('#output').focus();
@@ -2152,6 +5098,7 @@ document.addEventListener('click', (e) => {
       break;
     case 'city':
       modal.close();
+      remember();
       state.city = arg;
       search();
       break;
@@ -2172,6 +5119,7 @@ document.addEventListener('click', (e) => {
     case 'pick':
       if (basket.has(id)) basket.delete(id);
       else basket.set(id, true);
+      header();
       render();
       if (modal.open) redraw();
       break;
@@ -2195,8 +5143,17 @@ document.addEventListener('change', (e) => {
   const { filter, slot, question, cv } = el.dataset;
   if (filter) {
     state[filter] = el.value;
+    if (filter === 'lookup') {
+      state.exact = '';
+      if (archiveNotice()) state.kind = '';
+    }
+    if (['lookup', 'kind', 'impact', 'grade'].includes(filter)) state.tab = 'all';
     state.q = $('#q').value.trim();
     search();
+    if (modal.open) {
+      redraw();
+      modal.querySelector('[data-filter="' + filter + '"]')?.focus({ preventScroll: true });
+    }
   }
   if (slot) {
     selected.set(+slot, +el.value);
@@ -2220,7 +5177,9 @@ document.addEventListener('input', (e) => {
 });
 $('#search').addEventListener('submit', (e) => {
   e.preventDefault();
+  remember();
   state.q = $('#q').value.trim();
+  state.tab = state.q || archiveNotice() || state.lookup !== 'archive' ? 'all' : 'major';
   search();
 });
 document.addEventListener('keydown', (e) => {
@@ -2230,6 +5189,1622 @@ document.addEventListener('keydown', (e) => {
     $('#q').focus();
   }
 });
+// Match scope = after paper and claim filters, before choosing one of the four sections.
+// createReader rejects duplicate stable keys. Each scope row represents one work.
+let coverage = {};
+function measureScope(items) {
+  const totals = {
+    papers: 0,
+    summarized: 0,
+    abstracts: 0,
+    in4: 0,
+    history: 0,
+    indexOnly: 0,
+    appearances: 0,
+    notices: 0,
+    publicationOnly: 0,
+    discussionNotice: 0,
+  };
+  for (const { id } of items) {
+    if (rows[id].k === 'institution') {
+      totals.notices++;
+      continue;
+    }
+    totals.papers++;
+    const notes = reader.detail.get(id)?.filter(claimFilter);
+    if (!notes?.length) {
+      totals.indexOnly++;
+      if (['correction', 'concern', 'retraction'].includes(rows[id].k)) totals.publicationOnly++;
+      else if (rows[id].k === 'discussion' && rows[id].l?.some((n) => n[0] === 'notice'))
+        totals.discussionNotice++;
+      continue;
+    }
+    totals.summarized++;
+    totals.abstracts += notes.length;
+    const lanes = new Set(notes.map((c) => c.tab).filter(Boolean));
+    if (lanes.size) totals.in4++;
+    else totals.history++;
+    totals.appearances += lanes.size;
+  }
+  return totals;
+}
+function scopeNumbers() {
+  const c = coverage;
+  if (archiveNotice())
+    return [
+      t('独立通报', 'Standalone notices') + ' ' + fmt(c.notices),
+      t('与论文分开计数', 'Counted separately'),
+    ];
+  return [
+    t('匹配论文', 'Matching papers') + ' ' + fmt(c.papers),
+    t('有逐篇摘要', 'Papers with briefs') + ' ' + fmt(c.summarized),
+    t('四栏去重论文', 'Unique papers in four sections') + ' ' + fmt(c.in4),
+    t('仅索引或背景', 'Index or background only') + ' ' + fmt(c.indexOnly),
+    t('摘要条数', 'Brief entries') + ' ' + fmt(c.abstracts),
+    t('仅历史论文', 'History-only papers') + ' ' + fmt(c.history),
+    t('跨栏累计次数', 'Section appearances') + ' ' + fmt(c.appearances),
+  ];
+}
+function countGuide() {
+  const v = scopeNumbers();
+  if (archiveNotice()) return '<p>' + v.join(' · ') + '</p>';
+  return (
+    '<div class="countGuide"><b>' +
+    v[0] +
+    '</b><p>' +
+    t(
+      '按本次关键词、领域和其他筛选去重。切换四栏不会改变这个范围。通报单独计数。',
+      'Unique papers after search and field filters, before selecting a section. Standalone notices are counted separately.',
+    ) +
+    '</p><p>' +
+    v[1] +
+    ' · ' +
+    v[4] +
+    ' · ' +
+    v[5] +
+    '</p><p>' +
+    v[2] +
+    ' · ' +
+    v[6] +
+    '</p><p>' +
+    v[3] +
+    ' · ' +
+    t('没有逐篇摘要，不能据此排除问题。', 'No paper brief. Missing assessment cannot rule out a problem.') +
+    '</p>' +
+    (coverage.publicationOnly || coverage.discussionNotice
+      ? '<p>' +
+        t(
+          '其中以出版通知为主类 ' +
+            fmt(coverage.publicationOnly) +
+            ' 篇，另有 ' +
+            fmt(coverage.discussionNotice) +
+            ' 篇讨论关联通知。',
+          'Includes ' +
+            fmt(coverage.publicationOnly) +
+            ' notice records plus ' +
+            fmt(coverage.discussionNotice) +
+            ' discussions with linked notices.',
+        ) +
+        '</p>'
+      : '') +
+    '<small>' +
+    t(
+      '有摘要的论文包含已入四栏和仅历史两组。同篇可有多条摘要，跨栏各计一次，合查只计一篇。',
+      'Papers with briefs include section entries and history-only papers. A paper can have several briefs. Each section counts it once, and the combined view counts it once.',
+    ) +
+    '</small></div>'
+  );
+}
+function countBar() {
+  if (archiveNotice()) return '<p class="noticeTotal">' + scopeNumbers().join(' · ') + '</p>';
+  const c = coverage,
+    parts = [
+      ['匹配论文', 'Papers', c.papers],
+      ['有逐篇摘要', 'With briefs', c.summarized],
+      ['四栏去重', 'In sections', c.in4],
+      ['仅索引或背景', 'Index / background', c.indexOnly],
+    ];
+  return (
+    '<details class="countBar"><summary aria-label="' +
+    esc(scopeNumbers().join(' · ')) +
+    '">' +
+    parts
+      .map(([z, e, n]) => '<span><span>' + t(z, e) + '</span><strong>' + fmt(n) + '</strong></span>')
+      .join('') +
+    ic('down', 15) +
+    '</summary>' +
+    countGuide() +
+    '</details>'
+  );
+}
+function emptyReason() {
+  const c = coverage;
+  if (archiveNotice())
+    return t(
+      '当前条件没有匹配通报。请核对编号、来源或年份。',
+      'No matching notices. Check the identifier, source or year.',
+    );
+  if (!c.papers)
+    return t(
+      '当前检索为零命中。请检查关键词和筛选范围，未命中不代表没有相关论文。',
+      'No matching papers. Check the search and filters. Coverage may be incomplete.',
+    );
+  if (!c.in4) {
+    const single = c.papers === 1 && rows[inScope[0].id];
+    if (single?.k === 'catalog')
+      return t(
+        '已匹配 1 篇，仅收录题录，尚无逐篇判断。',
+        'One matching paper. Citation only, with no individual assessment.',
+      );
+    if (single && c.history)
+      return t(
+        '已匹配 1 篇，仅有版本历史，尚无四栏判定。',
+        'One matching paper with version history only. No section assessment yet.',
+      );
+    return t(
+      '本次匹配 ' + fmt(c.papers) + ' 篇，尚无四栏判定，不能据此排除问题。',
+      'No section assessments yet for the ' +
+        paperCount(c.papers) +
+        ' matching this search. This does not rule out issues.',
+    );
+  }
+  return state.tab === 'major'
+    ? t(
+        '本次匹配中暂无已核实的重大变化，其他栏目有记录。',
+        'No verified major change here. Other sections have matching papers.',
+      )
+    : t('本栏无匹配，其他栏目有记录。', 'No matches in this section. Other sections have matching papers.');
+}
+function matchingLink(k) {
+  return btn(
+    'band:' + k,
+    (k === 'all' ? t('查看全部匹配', 'View all matches') : tr(bands[k])) + ' ' + fmt(counts[k]) + ic('arrow'),
+  );
+}
+function matchInfo(x) {
+  const r = rows[x.id],
+    term = x.matchTerm || '';
+  if (!state.q) return '';
+  const hit = x.hits?.[0];
+  if (hit) {
+    const unit = x.matchUnit;
+    let label = unit ? t('单位', 'Affiliation') : t('署名', 'Byline'),
+      brief;
+    if (unit) {
+      const parts = unit.split(/[,，;；]/).map((s) => s.trim());
+      brief = parts.find((s) => term && normal(s).includes(term)) || parts[0];
+    } else brief = x.hits.map((i) => '#' + i + ' ' + r.a[i - 1]).join(' · ');
+    const count = t(x.hits.length + ' 位', x.hits.length + ' ' + (x.hits.length === 1 ? 'match' : 'matches'));
+    return (
+      '<details class="matchedList"><summary><span class="matched"><b>' +
+      label +
+      '</b> · ' +
+      esc(brief) +
+      '</span><span>' +
+      count +
+      '</span>' +
+      ic('down', 14) +
+      '</summary><div class="hitFull"><strong>' +
+      t('匹配署名及单位 · 按原序', 'Matching bylines and affiliations · original order') +
+      '</strong>' +
+      x.hits.map((i) => '<p>' + esc(position(r, i)) + '</p>').join('') +
+      btn('detail:' + x.id, t('查看全部署名与来源', 'View full byline and sources')) +
+      '</div></details>'
+    );
+  }
+  const role = currentClaims(x.id)
+    .map((c) => queryRole(r, c))
+    .find(Boolean);
+  const pair =
+    r.k === 'institution'
+      ? [t('通报', 'Notice'), r.v]
+      : role
+        ? [t('原件', 'Source'), role]
+        : !term && r.n
+          ? [t('投稿号', 'Submission'), venue(r) + ' · ' + r.y]
+          : r.d && normal(r.d).includes(term) && term
+            ? [t('论文 DOI', 'DOI'), r.d]
+            : term && normal(r.t).includes(term)
+              ? [t('题名', 'Title'), term]
+              : term && normal(r.v).includes(term)
+                ? [t('来源', 'Venue'), r.v]
+                : [t('记录定位', 'Record match'), state.q];
+  return (
+    '<div class="matched' + (role ? ' queryRole' : '') + '"><b>' + pair[0] + '</b> · ' + esc(pair[1]) + '</div>'
+  );
+}
+const isDecision = (r) =>
+  r.k === 'institution' && r.u === 'https://www.govinfo.gov/content/pkg/FR-2026-02-09/html/2026-02505.htm';
+function responsibilityText(r, c) {
+  if (isDecision(r))
+    return t(
+      'ORI 的认定限公告中的被决定人（Respondent）与上述申请图项，不延伸到接收材料的负责人或所在机构。',
+      'ORI’s finding applies only to the designated Respondent and specified grant figures. It does not extend to recipients or institutions.',
+    );
+  if (r.k === 'institution')
+    return t(
+      '本索引未逐项核对责任认定。请按通报原件确认决定对象和事项。',
+      'Responsibility has not been checked individually. Consult the original notice for the subject and scope of any decision.',
+    );
+  if (r.d === '10.1371/journal.pcbi.0030051')
+    return t(
+      '通知含作者对脚本核对不足的自述。未见权威个人责任决定。',
+      'An author reports insufficient script checks. No authoritative decision on individual responsibility was identified.',
+    );
+  if (c.tab === 'major') return noFault();
+  if (!c.finding)
+    return t('未核查责任认定，请查原件。', 'Responsibility was not assessed. Consult the source.');
+  return t('未据所列材料认定个人责任。', 'No individual responsibility is assigned here.');
+}
+function noticeFacts(r) {
+  const c = reader.claims(rows.indexOf(r))[0];
+  return (
+    '<section class="proof noticeProof"><h3>' +
+    esc(r.v) +
+    ' · ' +
+    t('独立通报', 'Standalone notice') +
+    '</h3><div class="small">' +
+    esc(dates(r)) +
+    '</div><p class="locator">' +
+    (isDecision(r) ? '91 FR 5774–5776 · 2026-02505' : esc(r.t)) +
+    '</p><p><b>' +
+    t('原件事实', 'Source record') +
+    '</b> · ' +
+    esc(caption(r, c)) +
+    '</p><p><b>' +
+    t('适用范围', 'Scope') +
+    '</b> · ' +
+    esc(impactNote(r, c)) +
+    '</p><p><b>' +
+    t('责任依据', 'Responsibility') +
+    '</b> · ' +
+    esc(responsibilityText(r, c)) +
+    '</p><div class="proofLinks">' +
+    link(r.u, t('查看通报原件', 'Open notice')) +
+    '</div></section>'
+  );
+}
+// These dates refer to the publisher's online/issue metadata and to the frozen notice index respectively.
+const hasDateNote = (r) => r.d === '10.3892/mmr.2019.10191';
+const noticeOnline = '2021-01-27';
+function noticeDates(r) {
+  return t(
+    '撤稿通知在线 ' + noticeOnline + ' · 卷期 2021-04 · 索引所载通知日 ' + r.l[0][1],
+    'Retraction online ' + noticeOnline + ' · issue 2021-04 · indexed notice date ' + r.l[0][1],
+  );
+}
+function editionDates(r) {
+  return (
+    t('原文在线 ' + r.o + ' · 卷期 2019-06', 'Article online ' + r.o + ' · issue 2019-06') +
+    ' · ' +
+    noticeDates(r)
+  );
+}
+function matchingMaterials(id) {
+  const r = rows[id],
+    claims = reader.claims(id);
+  if (claims.length < 2) return r.l || [];
+  const current = currentClaims(id);
+  if (current.length === claims.length) return r.l || [];
+  return (r.l || []).filter((node) =>
+    current.some((c) => c.ref === node[2] || (c.code === 'scope' && node[0] === 'concern')),
+  );
+}
+function availableBands() {
+  return reader.tabs
+    .filter((k) => counts[k])
+    .map((k) => tr(bands[k]) + ' ' + fmt(counts[k]))
+    .join(' · ');
+}
+function releasesFor(id, tab) {
+  const targets = reader.claims(id).filter((c) => c.tab === tab);
+  if (targets.some(claimFilter)) return [];
+  const conflict = targets.map((c) =>
+    [
+      state.grade && c.grade !== state.grade ? 'grade' : '',
+      state.impact && c.impact !== state.impact ? 'impact' : '',
+    ].filter(Boolean),
+  );
+  return conflict.sort((a, b) => a.length - b.length)[0] || [];
+}
+function siblingLabel(id, tab) {
+  const reset = releasesFor(id, tab).map((f) =>
+    f === 'grade' ? t('证据等级', 'evidence level') : t('影响', 'impact'),
+  );
+  return (
+    t('同篇另有', 'Also in ') +
+    tr(bands[tab]) +
+    (reset.length
+      ? t(' · 清除' + reset.join('、') + '筛选后查看', ' · View without the ' + reset.join(' and ') + ' filter')
+      : '')
+  );
+}
+function itemContext(id) {
+  if (reader.claims(id).length === currentClaims(id).length) return '';
+  return (
+    '<p class="scopeInfo">' +
+    t(
+      '仅展示和导出符合当前条件的事项。完整时间线保留在下方。',
+      'Only matching findings are shown and exported. The complete timeline remains below.',
+    ) +
+    '</p>'
+  );
+}
+
+let reader,
+  universe = [],
+  inScope = [],
+  counts = {},
+  expanded = null,
+  fieldsDraft = [],
+  howDraft = 'any',
+  fieldSearch = '',
+  suggestions = false,
+  student = false,
+  compareNarrow = window.matchMedia('(max-width:1099px)'),
+  returnPoint = null;
+const bands = {
+    major: ['重大', 'Major'],
+    pending: ['待核', 'Pending'],
+    clarified: ['澄清', 'Clarified'],
+    updates: ['更新', 'Updates'],
+    all: ['全部', 'All'],
+  },
+  headings = {
+    major: ['重大影响 · 已核实', 'Major impact · Verified'],
+    pending: ['影响待核', 'Impact under review'],
+    clarified: ['已有澄清依据', 'Clarified'],
+    updates: ['修订与局部更新', 'Revisions and updates'],
+    all: ['全部论文', 'All papers'],
+  };
+const fieldLabel = (f) => (en ? f.e : f.z),
+  fieldNames = (keys) => keys.map((k) => fieldLabel(reader.names.get(k))).join(en ? ', ' : '、'),
+  impactLabel = (k) => (k ? tr(reader.labels[k]) : t('不评级', 'Unrated'));
+const paperCount = (n) => fmt(n) + t(' 篇', n === 1 ? ' paper' : ' papers');
+const archiveNotice = () => state.kind === 'institution';
+const actionName = (a, b, attrs = '') => btn(a, b, 'plain', attrs);
+const scopePairs = () =>
+  state.fields.length
+    ? [
+        state.how === 'every' ? t('同时符合', 'All selected fields') : t('符合任一', 'Any selected field'),
+        fieldNames(state.fields),
+      ]
+    : [t('全部领域', 'All fields')];
+function claimFilter(c) {
+  return (!state.impact || c.impact === state.impact) && (!state.grade || (c.grade || 'none') === state.grade);
+}
+function inBand(id, tab) {
+  return !state.impact && !state.grade
+    ? reader.includes(id, tab)
+    : reader.claims(id).some((c) => claimFilter(c) && (tab === 'all' || c.tab === tab));
+}
+function currentClaims(id, tab = state.tab) {
+  return reader.claims(id).filter((c) => claimFilter(c) && (tab === 'all' || c.tab === tab));
+}
+function firstClaim(id) {
+  return currentClaims(id)[0] || reader.claims(id)[0];
+}
+const bandStats = (items) =>
+  Object.fromEntries(reader.tabs.map((tab) => [tab, items.reduce((n, x) => n + inBand(x.id, tab), 0)]));
+function sortKey(id) {
+  const r = rows[id],
+    c = firstClaim(id);
+  return (
+    (c.impact === 'potential'
+      ? 6
+      : c.impact === 'core'
+        ? 7
+        : c.impact === 'material'
+          ? 5
+          : c.finding && c.tab
+            ? 4
+            : c.tab
+              ? 3
+              : 2) +
+    ' ' +
+    reader.date(r, c)
+  );
+}
+function project() {
+  const pass = reader.fieldTest(state.fields, state.how);
+  inScope = universe.filter((x) => pass(x.id));
+  counts = bandStats(inScope);
+  counts.all = inScope.length;
+  coverage = measureScope(inScope);
+  results = inScope.filter((x) => inBand(x.id, state.tab));
+  const query = normal(state.q).replace(/^https?:\/\/(dx\.)?doi\.org\//, '');
+  for (const x of results) {
+    const r = rows[x.id];
+    x.rank =
+      (query &&
+      [
+        r.d,
+        r.t,
+        r.u,
+        r.f,
+        ...(r.l || []).flatMap((n) => n.slice(2)),
+        ...reader.claims(x.id).map((c) => c.replacement?.doi),
+      ].some((v) => normal(v) === query)
+        ? '9'
+        : query && x.hits.length
+          ? '8'
+          : '0') + sortKey(x.id);
+  }
+  results.sort((a, b) => (a.rank === b.rank ? a.id - b.id : a.rank > b.rank ? -1 : 1));
+  page = Math.min(page, Math.max(0, Math.ceil(results.length / 10) - 1));
+}
+function fieldBasis(id) {
+  const list = reader.basis(rows[id]);
+  return list.length
+    ? list
+        .map(
+          ({ p, f, hit, source }) =>
+            fieldLabel(p) +
+            ' / ' +
+            fieldLabel(f) +
+            ' · ' +
+            [hit && t('题名 ', 'Title ') + hit, source && t('会议或期刊 ', 'Venue ') + source]
+              .filter(Boolean)
+              .join(' + '),
+        )
+        .join(' | ')
+    : t('题名或来源不足以归类。', 'Insufficient title or venue evidence.');
+}
+function fieldsFor(id, all = false) {
+  const names = reader.namesFor(id);
+  return names
+    .filter((f) => all || !f.parent)
+    .map(fieldLabel)
+    .join(all ? ' / ' : ' · ');
+}
+const caption = (r, c) =>
+  r.u.endsWith('/2026-02505.htm')
+    ? t(
+        'ORI 认定被决定人在两项资助申请所涉图项中伪造或篡改数据。',
+        'ORI found that the Respondent falsified or fabricated data for specified figures in two grant applications.',
+      )
+    : c.finding
+      ? tr(c.finding)
+      : {
+          catalog: t('仅有题录，未关联争议证据。', 'Citation only. No issue linked here.'),
+          study: t(
+            '专题研究背景，按样本和条件阅读。',
+            'Background research. Check sample and study conditions.',
+          ),
+          institution: t(
+            '此处仅提供通报编号、日期与来源定位。',
+            'Only the notice identifier, date and source have been indexed.',
+          ),
+          retraction: t(
+            '有撤稿登记。现有索引未核定对核心结果的影响。',
+            'A retraction is indexed. Impact on the central result is unassessed.',
+          ),
+          correction: t(
+            '有更正记录。尚未核定对结论的影响。',
+            'Correction recorded. Its effect on the conclusions is unassessed.',
+          ),
+          concern: t(
+            '期刊发出关注声明，尚不能据此确定主结论是否改变。',
+            'An editorial concern is recorded. Impact on the main conclusion remains unclear.',
+          ),
+          review: t(
+            '有同行评议定位，评议本身不能认定研究问题。',
+            'Peer review located. Review alone does not establish an issue.',
+          ),
+          discussion: t(
+            '已定位公开讨论，未据此认定研究结论有误。',
+            'A public exchange is indexed. Its impact has not been established.',
+          ),
+          revision: t('仅记录版本，变更范围未知。', 'Version history only. Differences unassessed.'),
+        }[r.k];
+const impactNote = (r, c) =>
+  r.u.endsWith('/2026-02505.htm')
+    ? t(
+        '91 FR 5774–5776，限申请 DP2 OD030789-01 的图 2D、2E 和 R21 CA253956-01 的图 3B。',
+        '91 FR 5774–5776. Limited to DP2 OD030789-01 Figures 2D and 2E and R21 CA253956-01 Figure 3B.',
+      )
+    : c.limit
+      ? tr(c.limit)
+      : categoryNote(r);
+const noFault = () =>
+  t(
+    '仅就本篇主张判断。未见权威个人责任决定。',
+    'Limited to the claim in this paper. No authoritative decision on individual responsibility was identified.',
+  );
+function queryRole(r, c) {
+  const q = normal(state.q);
+  if (!q) return '';
+  if (c.replacement) {
+    if (q.includes(c.replacement.doi)) return t('有效重发版', 'Current republication');
+    if (q.includes(c.notice)) return t('撤稿与重发通知', 'Retraction and republication notice');
+    if (q.includes(normal(r.d))) return t('已撤回的原稿', 'Withdrawn original');
+  }
+  // The target URL of a notice erratum is not a second match to the erratum itself.
+  const related = r.l?.find((n) =>
+    [n[2], n[4]].filter(Boolean).some((v) => normal(v) === q || normal(v) === 'https://doi.org/' + q),
+  );
+  if (
+    related &&
+    c.ref &&
+    related[2] !== c.ref &&
+    !(['scope', 'resolved'].includes(c.code) && related[0] === 'concern')
+  )
+    return '';
+  return related ? t('命中来源 · ', 'Matched source · ') + tr(roles[related[0]]) + ' · ' + related[1] : '';
+}
+function sourceKind(r, c) {
+  if (c.kind === 'noticeCorrection') return t('通知勘误', 'Notice erratum');
+  if (c.kind === 'revision') return t('版本说明', 'Revision note');
+  if (c.kind === 'retraction' && c.replacement) return t('撤回与重发通知', 'Republication notice');
+  if (c.kind === 'discussion') return t('项目回复', 'Project reply');
+  return c.kind ? tr(roles[c.kind]) : topic(r);
+}
+function currentStatus(id, c) {
+  const r = rows[id];
+  return c.code === 'comparison'
+    ? t('比较主张已改 · 整体影响待核', 'Comparison revised · overall impact open')
+    : c.replacement
+      ? t('原稿已撤回 · 重发版有效', 'Original retracted · republication current')
+      : c.code === 'noticeonly' || c.code === 'scope'
+        ? t('撤稿仍有效', 'Retraction stands')
+        : impactLabel(c.fact);
+}
+const focusDoi = (r, c) => c.replacement && normal(state.q).includes(c.replacement.doi);
+function originalLink(r, c) {
+  return reader.sourceFor(r, c);
+}
+function paperLinks(id, c) {
+  const r = rows[id],
+    refs = [originalLink(r, c), r.d ? 'https://doi.org/' + r.d : r.u];
+  if (r.k === 'revision' && r.h) refs.push(r.h);
+  if (c.replacement) refs.push('https://doi.org/' + c.replacement.doi);
+  if (c.code === 'explained' && r.h) refs.push(r.h.replace(/#page=1$/, '#page=' + (c.page || 1)));
+  return [...new Set(refs)];
+}
+function compareVersion(r, c) {
+  if (reader.key(r) === '10.48550/arxiv.2307.12037')
+    return (
+      '<p class="dim">' +
+      t(
+        '同一标识下 v1 至 v3 仅计一篇，本页定位 v3。请参看原文提交历史。',
+        'Versions 1–3 count as one work. This record points to v3. See submission history.',
+      ) +
+      '</p>'
+    );
+  if (!c.replacement) return '';
+  const list = [
+    [
+      '2020-08-25',
+      r.d,
+      t('原稿 · 已撤回', 'Original · retracted'),
+      t(
+        'Outcomes 与摘要。分组标为硫酸镁 60、安慰剂 49，白质分数各向异性（FA）较高。',
+        'Outcomes and abstract. The original labels gave 60 exposed and 49 placebo, with higher fractional anisotropy (FA).',
+      ),
+    ],
+    [
+      c.on,
+      c.notice,
+      t('撤回与重发通知', 'Retraction and republication'),
+      t(
+        '正文第 1 段说明代码颠倒，第 2 段说明编辑决定，第 3 段指向重发 DOI 并更改总体解释。',
+        'Body ¶1 explains the reversed codes, ¶2 the editorial decision and ¶3 the replacement DOI and changed interpretation.',
+      ),
+    ],
+    [
+      c.replacement.date,
+      c.replacement.doi,
+      t('重发稿 · 当前有效', 'Republication · current'),
+      t(
+        'Outcomes 与摘要。校正后硫酸镁 49、安慰剂 60，白质 FA 较低；未支持促进白质发育的解释。',
+        'Outcomes and abstract. Corrected groups were 49 exposed and 60 placebo, with lower FA. The interpretation no longer supports enhanced white matter development.',
+      ),
+    ],
+  ];
+  return (
+    '<div class="comparison">' +
+    list
+      .map(
+        ([d, k, s, w]) =>
+          '<div class="' +
+          (normal(state.q).includes(k) ? 'target' : '') +
+          '"><b>' +
+          esc(s) +
+          '</b> · ' +
+          d +
+          '<p>' +
+          esc(w) +
+          '</p>' +
+          link('https://doi.org/' + k, k) +
+          '</div>',
+      )
+      .join('') +
+    '</div>'
+  );
+}
+function paperFacts(id, full = false) {
+  const r = rows[id],
+    cs = full ? reader.claims(id) : currentClaims(id);
+  if (r.k === 'institution') return noticeFacts(r);
+  return cs
+    .map((c) => {
+      const linkset = paperLinks(id, c),
+        url = linkset[0];
+      const where = c.where
+        ? tr(c.where)
+        : t('按所列来源核对全文与版本。', 'Check the source for text and version.');
+      return (
+        '<section class="proof"><h3>' +
+        esc(sourceKind(r, c)) +
+        ' · ' +
+        esc(currentStatus(id, c)) +
+        '</h3><div class="small">' +
+        esc(dates(r)) +
+        '</div><div class="small">' +
+        t('核对日 ', 'Checked ') +
+        stamp +
+        '</div><p class="locator">' +
+        esc(where) +
+        '</p><blockquote><b>' +
+        (c.finding ? t('原件说明', 'Source finding') : t('已收录信息', 'Indexed information')) +
+        '</b> · ' +
+        esc(caption(r, c)) +
+        '</blockquote><div class="dim"><b>' +
+        t('适用范围', 'Scope') +
+        '</b> · ' +
+        esc(impactNote(r, c)) +
+        '</div><div class="proofLinks">' +
+        link(url, t('打开原件', 'Open source')) +
+        (linkset[1] ? link(linkset[1], t('原始论文', 'Original paper')) : '') +
+        (r.h && c.code === 'explained' ? link(linkset.at(-1), t('核对正文', 'Paper text')) : '') +
+        (r.h && r.k === 'revision' ? link(r.h, t('原版 PDF', 'Original PDF')) : '') +
+        '</div>' +
+        compareVersion(r, c) +
+        '<p class="dim">' +
+        t('证据 ', 'Evidence ') +
+        (c.grade ? c.grade + ' · ' : '') +
+        esc(impactLabel(c.grade)) +
+        ' · ' +
+        esc(impactLabel(c.impact)) +
+        '</p>' +
+        '<p class="dim"><b>' +
+        t('责任依据', 'Responsibility') +
+        '</b> · ' +
+        esc(responsibilityText(r, c)) +
+        '</p>' +
+        (c.code === 'risk'
+          ? '<p>' +
+            t(
+              '原件确认的是疑问及材料缺口，尚无结论被推翻的认定。',
+              'The source confirms the concern and evidence gap. It does not invalidate the conclusion.',
+            ) +
+            '</p>'
+          : '') +
+        '</section>'
+      );
+    })
+    .join('');
+}
+function exported(id, tab = state.tab) {
+  const r = rows[id],
+    set = currentClaims(id, tab);
+  const values = (f) =>
+    set
+      .map((c, i) => {
+        const v = String(f(c) ?? '').trim();
+        return set.length > 1 ? i + 1 + '. ' + (v || t('不适用', 'Not applicable')) : v;
+      })
+      .join(' | ');
+  return [
+    reader.key(r),
+    fieldsFor(id, true),
+    fieldBasis(id),
+    values((c) =>
+      r.k === 'institution'
+        ? t('独立通报', 'Standalone notices')
+        : c.tab
+          ? tr(bands[c.tab])
+          : impactLabel(c.fact),
+    ),
+    values((c) => impactLabel(c.impact)),
+    values((c) => (c.grade ? c.grade + ' · ' : '') + impactLabel(c.grade)),
+    values((c) =>
+      r.k === 'institution'
+        ? isDecision(r)
+          ? t('决定对象与事项已核', 'Decision subject and scope checked')
+          : t('以通报原件为准', 'Consult original notice')
+        : currentStatus(id, c),
+    ),
+    values((c) => caption(r, c)),
+    values((c) => impactNote(r, c)),
+    values((c) => (hasDateNote(r) ? editionDates(r) : reader.date(r, c) || t('未知', 'Unknown'))),
+    values((c) => (isDecision(r) ? '91 FR 5774–5776 · 2026-02505' : c.where ? tr(c.where) : sourceKind(r, c))),
+    values((c) => paperLinks(id, c).join(' ')),
+    values((c) =>
+      c.replacement
+        ? c.replacement.date + ' · ' + c.replacement.doi + ' · ' + t('重发有效', 'Current republication')
+        : '',
+    ),
+    values((c) => responsibilityText(r, c)),
+    values((c) => queryRole(r, c)),
+    values((c) =>
+      c.replacement
+        ? t(
+            'MRI 白质分数各向异性（FA），硫酸镁与安慰剂组由 60/49 改为 49/60，较高改为较低，限此 109 例，不推及母试验。',
+            'MRI white matter fractional anisotropy (FA). Exposed/placebo 60/49 corrected to 49/60, higher to lower, limited to 109 infants and not the parent trial.',
+          )
+        : '',
+    ),
+  ];
+}
+const exportHeaders = [
+  [
+    '研究标识',
+    '研究领域',
+    '归类依据',
+    '当前栏目',
+    '影响程度',
+    '证据等级与范围',
+    '事实认定',
+    '发生的变化',
+    '证据边界',
+    '依据日期',
+    '原件位置',
+    '判断依据链接',
+    '有效重发版本',
+    '责任范围',
+    '命中版本或原件',
+    '版本对读',
+  ],
+  [
+    'Work identifier',
+    'Fields',
+    'Classification basis',
+    'Section',
+    'Impact',
+    'Evidence level and scope',
+    'Finding',
+    'What changed',
+    'Evidence limits',
+    'Evidence date',
+    'Source locator',
+    'Evidence links',
+    'Current republication',
+    'Responsibility limits',
+    'Matched version or source',
+    'Version comparison',
+  ],
+];
+const menuIcon =
+  '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.9"/></svg>';
+function header() {
+  const prompt = $('#q').value;
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  document.title = t('学术查证 · 研究进展', 'Academic Evidence · Research updates');
+  $('.skip').textContent = t('跳到结果', 'Skip to results');
+  $('#header').innerHTML =
+    '<div class="wrap top">' +
+    btn('reset', logo + t('学术查证', 'Academic Evidence'), 'brand') +
+    '<nav>' +
+    btn('reset', t('查论文', 'Research'), 'active') +
+    btn('tools', t('更多工具', 'More tools') + ic('down')) +
+    '</nav><div class="actions">' +
+    btn('language', en ? '中文' : 'EN', 'langSwitch') +
+    btn(
+      'theme',
+      '<span aria-hidden="true">◐</span>',
+      'themeButton',
+      'aria-label="' + t('外观', 'Appearance') + '"',
+    ) +
+    btn('tools', menuIcon, 'mobileMenu', 'aria-label="' + t('更多工具', 'More tools') + '"') +
+    '</div></div>';
+  $('.hero').ariaLabel = t('统一检索', 'Search');
+  $('#q').value = state.q;
+  $('#q').ariaLabel = tr(modes[state.lookup]);
+  $('#q').placeholder = isOrg()
+    ? t('机构名称或简称', 'Institution or alias')
+    : state.lookup === 'authors'
+      ? t('姓名或姓名加投稿号', 'Name or name and ID')
+      : t('论文、作者、机构或 DOI', 'Title, author or DOI');
+  $('h1').textContent = document.title;
+  $('#searchIcon').innerHTML = ic('search', 19);
+  $('#searchIcon').ariaLabel = t('关键词', 'Keywords');
+  $('#search .primary').textContent = t('检索', 'Search');
+  const count = state.fields.length;
+  const chosen = count ? fieldNames(state.fields) : t('全部领域', 'All fields');
+  $('#searchModes').innerHTML = btn(
+    'fields',
+    ic('sort', 19) +
+      '<span>' +
+      esc(
+        count > 2 || chosen.length > 26 ? t('已选 ' + count + ' 个领域', count + ' fields selected') : chosen,
+      ) +
+      '</span>' +
+      ic('down', 18),
+    'fieldButton',
+    'aria-haspopup="dialog"',
+  );
+  const filtered = [
+    state.lookup !== 'archive',
+    state.corr,
+    state.grade,
+    state.impact,
+    state.kind,
+    state.venue,
+    state.year,
+    state.exact,
+    state.city,
+    state.basis !== 'any',
+  ].filter(Boolean).length;
+  $('#guides').innerHTML = '';
+  $('#discussion-home').innerHTML =
+    '<div class="summary"><div class="scopeHeader">' +
+    countBar() +
+    '<div class="scopeActions">' +
+    (returnPoint ? btn('restore', ic('back', 15) + t('返回', 'Back')) : '') +
+    (archiveNotice()
+      ? btn('reset', t('回论文', 'Papers') + ic('back', 14))
+      : btn(
+          'band:all',
+          t('查看全部', 'All papers') + ic('chevron', 14),
+          'allPapers',
+          pressed(state.tab === 'all'),
+        )) +
+    btn(
+      'filters',
+      ic('sort', 16) + t('筛选', 'Filters') + (filtered ? ' ' + filtered : '') + ic('down', 14),
+      'advanced ' + (filtered ? 'on' : ''),
+    ) +
+    (filtered || state.fields.length || state.q ? btn('clear', ic('close', 15) + t('清除', 'Clear')) : '') +
+    '</div></div></div>' +
+    (filtered || state.fields.length ? '<div class="scopeConditions">' + esc(activeFilters()) + '</div>' : '') +
+    (student && !archiveNotice()
+      ? '<div class="studentBar"><b>' +
+        t('学生 · 提问清单', 'Student · Questions') +
+        '</b>' +
+        btn('interview', t('打开清单', 'Open list') + ' · ' + basket.size, '', basket.size ? '' : 'disabled') +
+        btn('student', t('退出', 'Exit')) +
+        '</div>'
+      : '');
+  $('#filters').innerHTML = '';
+  $('#footer').innerHTML =
+    '<div class="pair">' +
+    btn('about', t('收录范围与来源', 'Sources and coverage')) +
+    btn('rules', t('如何分级', 'How we classify')) +
+    btn('tools', t('更多工具', 'More tools')) +
+    '</div><small>' +
+    stamp +
+    ' · ' +
+    (archiveNotice()
+      ? t(
+          '独立通报按文件计数，适用范围以原决定为准。',
+          'Notices are counted by document. Consult the original decision for scope.',
+        )
+      : t('仅按论文与主张核对，不评价人员或机构。', 'Findings concern papers and claims only.')) +
+    ' ' +
+    policyLink() +
+    '</small>';
+}
+function activeFilters() {
+  return [
+    ...(state.fields.length ? scopePairs() : []),
+    state.lookup !== 'archive' && tr(modes[state.lookup]),
+    state.q,
+    state.kind && tr(types[state.kind]),
+    state.venue,
+    state.year && indexLabel() + ' ' + state.year,
+    state.corr && t('仅通讯', 'Correspondents'),
+    state.exact && t('精确', 'Exact'),
+    state.grade && impactLabel(state.grade === 'none' ? '' : state.grade),
+    state.impact && impactLabel(state.impact),
+    state.city && cityLabel(state.city),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+function pick(id) {
+  return btn(
+    'pick:' + id,
+    ic(basket.has(id) ? 'check' : 'bookmark') +
+      (basket.has(id) ? t('已加入 · 移除', 'Added · Remove') : t('加入提问清单', 'Add to questions')),
+    '',
+    pressed(basket.has(id)),
+  );
+}
+function detailTools(id) {
+  return (
+    btn('graph:' + id, ic('graph') + t('图谱', 'Graph')) +
+    (rows[id].k === 'institution'
+      ? ''
+      : (student ? pick(id) : '') +
+        btn('studentPaper:' + id, ic('cap') + t('学生提问', 'Student questions')) +
+        btn('cv:' + id, t('核验履历', 'Check CV'))) +
+    btn('csv:' + id, rows[id].k === 'institution' ? t('通报 CSV', 'Notice CSV') : t('本篇 CSV', 'Paper CSV'))
+  );
+}
+function card(item) {
+  const { id, hits } = item;
+  const r = rows[id],
+    c = firstClaim(id),
+    cs = currentClaims(id),
+    chosen = id === expanded,
+    other = [
+      ...new Set(
+        reader
+          .claims(id)
+          .filter((x) => x.tab && x.tab !== c.tab)
+          .map((x) => x.tab),
+      ),
+    ];
+  const date =
+    (!c.on && !r.l?.length && !r.o && !r.p ? t('索引 ', 'Index ') : '') +
+    (hasDateNote(r)
+      ? t('通知在线 ', 'Notice online ') + noticeOnline
+      : reader.date(r, c) || t('日期待核', 'Date unknown'));
+  const status = focusDoi(r, c)
+    ? t(
+        '所查为有效重发稿，以下变更针对已撤回原稿。',
+        'You found the current republication. The change concerns the withdrawn original. ',
+      )
+    : '';
+  const meta = r.k === 'institution' ? r.v : fieldsFor(id) || t('未分类', 'Unclassified');
+  return (
+    '<article data-id="' +
+    id +
+    '" class="entry ' +
+    (chosen ? 'chosen ' : '') +
+    (c.tab || 'reference') +
+    '"><div class="byline"><span>' +
+    esc(meta) +
+    '</span><time>' +
+    esc(date) +
+    '</time></div><h2>' +
+    btn('detail:' + id, esc(r.t)) +
+    '</h2>' +
+    matchInfo(item) +
+    '<p class="finding">' +
+    esc(status + caption(r, c)) +
+    '</p><div class="badges"><span>' +
+    ic('sort', 15) +
+    esc(r.k === 'institution' ? t('独立通报', 'Standalone notice') : impactLabel(c.impact)) +
+    '</span><span>' +
+    ic('file', 15) +
+    esc(
+      r.k === 'institution'
+        ? isDecision(r)
+          ? t('原决定已核', 'Decision checked')
+          : t('以原件为准', 'See original')
+        : c.grade === 'C'
+          ? impactLabel(c.grade) + ' · ' + topic(r)
+          : sourceKind(r, c),
+    ) +
+    '</span>' +
+    (cs.length > 1
+      ? '<span>' + t('另有 ' + (cs.length - 1) + ' 项', '+' + (cs.length - 1) + ' more') + '</span>'
+      : '') +
+    '</div>' +
+    '<div class="entryActions">' +
+    btn(
+      'source:' + id,
+      ic('file', 16) +
+        (chosen ? t('收起原件', 'Hide source') : t('查看原件', 'View source')) +
+        ic(chosen ? 'down' : 'chevron', 15),
+      'readSource',
+      'aria-expanded="' + chosen + '" aria-controls="source-' + id + '"',
+    ) +
+    btn('detail:' + id, t('详情', 'Details')) +
+    (student && r.k !== 'institution' ? pick(id) : '') +
+    '</div>' +
+    (other.length
+      ? '<div class="sibling">' +
+        other.map((tab) => btn('sibling:' + id + ':' + tab, siblingLabel(id, tab) + ic('arrow', 14))).join('') +
+        '</div>'
+      : '') +
+    (chosen && compareNarrow.matches ? sourcePanel(id) : '') +
+    '</article>'
+  );
+}
+function sourcePanel(id) {
+  const r = rows[id];
+  return (
+    '<aside class="reading" id="source-' +
+    id +
+    '" tabindex="-1"><div class="pair"><h2>' +
+    t('原件与范围', 'Evidence and scope') +
+    '</h2>' +
+    btn('source:' + id, ic('close', 18), '', 'aria-label="' + t('关闭原件', 'Close source') + '"') +
+    '</div>' +
+    itemContext(id) +
+    paperFacts(id) +
+    (r.k === 'institution'
+      ? rights(r) + btn('csv:' + id, t('通报 CSV', 'Notice CSV'))
+      : '<details><summary>' +
+        t('回应与历史版本', 'Replies and history') +
+        '</summary>' +
+        refs(r) +
+        '</details><details><summary>' +
+        t('领域归类依据', 'Why these fields') +
+        '</summary>' +
+        esc(fieldBasis(id)) +
+        '</details>' +
+        btn('detail:' + id, t('署名、图谱与工具', 'Byline, graph and tools') + ic('arrow'))) +
+    '</aside>'
+  );
+}
+function render() {
+  const current = results.slice(page * 10, page * 10 + 10),
+    total = results.length,
+    n = Math.ceil(total / 10),
+    tab = state.tab;
+  const empty = emptyReason();
+  const alternatives = [...reader.tabs, 'all'].filter((k) => k !== tab && counts[k]);
+  $('#output').innerHTML =
+    (archiveNotice()
+      ? ''
+      : '<div class="bands" aria-label="' +
+        t('按事项查看', 'Sections') +
+        '">' +
+        reader.tabs
+          .map((k) =>
+            btn('band:' + k, tr(bands[k]) + '<span>' + fmt(counts[k]) + '</span>', 'tab', pressed(tab === k)),
+          )
+          .join('') +
+        '</div>') +
+    '<div class="resultTitle"><h2 aria-live="polite">' +
+    (archiveNotice() ? t('独立通报', 'Standalone notices') : tr(headings[tab])) +
+    '</h2><span>' +
+    esc(archiveNotice() ? fmt(total) : paperCount(total)) +
+    '</span>' +
+    btn(
+      'resultsMenu',
+      ic('files', 16) + '<span>' + t('结果', 'Results') + '</span>' + ic('down', 14),
+      'resultMenu',
+      'aria-label="' + t('结果菜单，统计与导出', 'Results, statistics and export') + '"',
+    ) +
+    '</div>' +
+    (tab === 'pending'
+      ? '<div class="stripNote">' +
+        t(
+          '仅列有具体疑问或影响尚未核定的事项。单有通知或讨论链接的记录可查全部。',
+          'Specific concerns and open questions only. See All papers for link-only records.',
+        ) +
+        '</div>'
+      : '') +
+    (tab === 'updates'
+      ? '<div class="stripNote">' +
+        t(
+          '结果有变的修订优先。仅排版或版本记录可在全部论文的时间线查看。',
+          'Material changes come first. Formatting and version-only changes stay in paper histories.',
+        ) +
+        '</div>'
+      : '') +
+    (total
+      ? '<div class="spread ' +
+        (expanded !== null && !compareNarrow.matches ? 'readingOpen' : '') +
+        '"><div class="entries">' +
+        current.map(card).join('') +
+        '</div>' +
+        (expanded !== null && !compareNarrow.matches ? sourcePanel(expanded) : '') +
+        '</div>' +
+        (n > 1
+          ? '<div class="pair page">' +
+            btn('prev', t('上一页', 'Previous'), '', page ? '' : 'disabled') +
+            '<span>' +
+            (page + 1) +
+            ' / ' +
+            fmt(n) +
+            '</span>' +
+            btn('next', t('下一页', 'Next'), '', page + 1 < n ? '' : 'disabled') +
+            '</div>'
+          : '')
+      : '<div class="emptyState"><h3>' +
+        empty +
+        '</h3><div class="group">' +
+        alternatives.map(matchingLink).join('') +
+        btn('clear', t('清除条件', 'Clear filters')) +
+        '</div></div>');
+}
+function search(reset = true) {
+  if (reset) {
+    page = 0;
+    expanded = null;
+    basket.clear();
+  }
+  match();
+  project();
+  header();
+  render();
+}
+function themePanel() {
+  return (
+    '<div class="themePicker">' +
+    ['light', 'dark', 'system']
+      .map(
+        (x, i) =>
+          '<button data-appearance="' +
+          x +
+          '" ' +
+          pressed(appearance.mode === x) +
+          '>' +
+          [t('浅色', 'Light'), t('深色', 'Dark'), t('跟随系统', 'System')][i] +
+          '</button>',
+      )
+      .join('') +
+    '</div>'
+  );
+}
+function fieldList() {
+  const query = normal(fieldSearch),
+    list = [];
+  for (const parent of reader.topics.filter((f) => !f.parent)) {
+    const subs = reader.topics.filter((f) => f.parent === parent.id),
+      hits = (f) => normal([f.z, f.e, f.alias].join('|')).includes(query);
+    const choices = hits(parent) ? subs : subs.filter(hits);
+    if (query && !hits(parent) && !choices.length) continue;
+    const option = (f) =>
+      '<label class="fieldRow"><input data-field="' +
+      f.id +
+      '" type="checkbox" ' +
+      (fieldsDraft.includes(f.id) ? 'checked' : '') +
+      '><span>' +
+      esc(fieldLabel(f)) +
+      '</span><b>' +
+      fmt(pickerCounts[f.id]) +
+      '</b></label>';
+    list.push(
+      '<section class="domain">' +
+        option(parent) +
+        (subs.length
+          ? '<details ' +
+            (query || subs.some((x) => fieldsDraft.includes(x.id)) ? 'open' : '') +
+            '><summary>' +
+            t('二级学科', 'Subfields') +
+            '</summary>' +
+            choices.map(option).join('') +
+            '</details>'
+          : '') +
+        '</section>',
+    );
+  }
+  return (
+    list.join('') ||
+    '<p>' + t('未找到这个领域。可以改用论文关键词。', 'Field not found. Try a paper keyword.') + '</p>'
+  );
+}
+let pickerCounts = {};
+function fieldSummary() {
+  const pass = reader.fieldTest(fieldsDraft, howDraft);
+  let n = 0,
+    k = 0;
+  for (const x of universe)
+    if (pass(x.id)) {
+      n++;
+      if (inBand(x.id, state.tab)) k++;
+    }
+  return (
+    '<div class="chipSet">' +
+    fieldsDraft
+      .map((id) => btn('drop:' + id, esc(fieldLabel(reader.names.get(id))) + ic('close', 14)))
+      .join('') +
+    '</div><b aria-live="polite">' +
+    (archiveNotice()
+      ? fmt(n) + t(' 份通报', ' reports')
+      : t(
+          '合计 ' + fmt(n) + ' 篇，其中' + tr(bands[state.tab]) + ' ' + fmt(k) + ' 篇',
+          paperCount(n) + ' · ' + tr(bands[state.tab]) + ' ' + fmt(k),
+        )) +
+    '</b>'
+  );
+}
+function fieldDialog() {
+  return (
+    '<div class="fieldDialog"><p>' +
+    t(
+      '可多选，默认符合任一。各领域可重叠，按论文去重。',
+      'Choose multiple fields. Any match by default. Papers count once across overlapping fields.',
+    ) +
+    '</p><input type="search" id="fieldQuery" autocomplete="off" aria-label="' +
+    t('查找领域', 'Find a field') +
+    '" placeholder="' +
+    t('查找领域，如医学、AI', 'Find fields, e.g. medicine or AI') +
+    '" value="' +
+    esc(fieldSearch) +
+    '"><details class="logic" ' +
+    (howDraft === 'every' ? 'open' : '') +
+    '><summary>' +
+    t('匹配方式', 'Match rule') +
+    ' · <span id="howText">' +
+    howText() +
+    '</span></summary><div class="group">' +
+    ['any', 'every']
+      .map(
+        (k) =>
+          '<label><input type="radio" name="logic" value="' +
+          k +
+          '" ' +
+          (howDraft === k ? 'checked' : '') +
+          '>' +
+          howText(k) +
+          '</label>',
+      )
+      .join('') +
+    '</div></details><div class="fieldLegend">' +
+    t('领域 · 右侧为当前检索跨栏去重数', 'Fields · unique matches across sections') +
+    '</div><div class="fieldList">' +
+    fieldList() +
+    '</div><div class="fieldEnd"><div class="fieldSummary">' +
+    fieldSummary() +
+    '</div><div class="pair">' +
+    btn('resetFields', t('清空选择', 'Clear fields')) +
+    btn('applyFields', t('应用所选领域', 'Apply fields'), 'primary') +
+    '</div></div></div>'
+  );
+}
+const howText = (k = howDraft) => (k === 'any' ? t('符合任一', 'Any field') : t('同时符合', 'All selected'));
+function updateDraft(refresh = false) {
+  if (refresh) $('.fieldList').innerHTML = fieldList();
+  $('.fieldSummary').innerHTML = fieldSummary();
+  $('#howText').textContent = howText();
+}
+function filtersPanel() {
+  return (
+    '<div class="fPanel">' +
+    select(
+      'lookup',
+      t('检索范围', 'Search mode'),
+      Object.entries(modes).map(([k, v]) => [k, tr(v)]),
+      false,
+    ) +
+    select(
+      'kind',
+      t('记录类型', 'Record type'),
+      Object.entries(types)
+        .filter(([k]) => k !== 'institution' || state.lookup === 'archive')
+        .map(([k, v]) => [k, tr(v)]),
+    ) +
+    select(
+      'impact',
+      t('影响程度', 'Impact'),
+      ['core', 'potential', 'material', 'limited', 'unknown', 'scope', 'history', 'none'].map((k) => [
+        k,
+        impactLabel(k),
+      ]),
+    ) +
+    select(
+      'grade',
+      t('证据等级', 'Evidence'),
+      ['A', 'B', 'C', 'none'].map((k) => [k, k === 'none' ? impactLabel('') : k + ' · ' + impactLabel(k)]),
+    ) +
+    select('venue', t('会议或来源', 'Venue or source'), venues) +
+    (isOrg()
+      ? ''
+      : select(
+          'basis',
+          t('年份口径', 'Year basis'),
+          Object.entries(bases).map(([k, v]) => [k, tr(v)]),
+          false,
+        )) +
+    select('year', isOrg() ? indexLabel() : t('年份', 'Year'), years) +
+    select('corr', t('署名角色', 'Byline'), [['1', t('仅通讯', 'Correspondents only')]]) +
+    (isOrg() ? select('exact', t('机构全称', 'Affiliation'), [['1', t('精确匹配', 'Exact match')]]) : '') +
+    '</div>' +
+    (isOrg() ? '<small>' + orgHelp() + '</small>' : '') +
+    '<div class="pair">' +
+    btn('clear', t('清空并返回', 'Reset search')) +
+    btn('close', t('查看结果', 'View results') + ' · ' + fmt(results.length), 'primary') +
+    '</div>' +
+    btn('export', ic('files') + t('下载当前结果', 'Download results'))
+  );
+}
+function toolsPanel() {
+  return (
+    '<div class="sheetMenu">' +
+    btn(
+      'student',
+      ic('cap') +
+        t(
+          student ? '退出学生场景' : '学生 · 准备提问清单',
+          student ? 'Exit student mode' : 'Student · Prepare questions',
+        ),
+    ) +
+    btn('cv', ic('file') + t('核验履历', 'Check CV')) +
+    btn('lab', ic('chart') + t('技术尽调', 'Due diligence')) +
+    btn('filters', ic('search') + t('作者、机构与更多筛选', 'Authors, institutions and filters')) +
+    btn('reports', ic('org') + t('独立机构通报', 'Institutional notices')) +
+    resultsActions() +
+    btn('rules', ic('scale') + t('分级规则', 'Classification rules')) +
+    btn('about', ic('book') + t('来源与许可', 'Sources and licences')) +
+    btn('demo', ic('file') + t('独立虚构演示', 'Separate fictional exercise')) +
+    '</div>'
+  );
+}
+function resultsActions() {
+  return (
+    '<div class="sheetMenu">' +
+    btn(
+      'export',
+      ic('files') +
+        t(
+          results.length ? '导出当前结果 CSV' : '下载范围说明',
+          results.length ? 'Export current CSV' : 'Download scope report',
+        ),
+    ) +
+    btn('statistics', ic('chart') + t('当前结果统计', 'Result statistics')) +
+    (archiveNotice() ? '' : btn('map', ic('globe') + t('当前结果地图', 'Results map'))) +
+    (archiveNotice() ? '' : btn('graph', ic('graph') + t('当前页首篇图谱', 'Graph of first result'))) +
+    '</div>'
+  );
+}
+function statsPanel() {
+  const group = (pairs, get) =>
+    pairs
+      .map(
+        ([k, label]) =>
+          '<div class="pair metric"><span>' +
+          esc(label) +
+          '</span><b>' +
+          fmt(results.reduce((n, x) => n + get(x.id, k), 0)) +
+          '</b></div>',
+      )
+      .join('');
+  return (
+    '<p>' +
+    esc(scope()) +
+    '</p><h3>' +
+    (archiveNotice() ? t('匹配通报', 'Matching notices') : t('当前结果', 'Results')) +
+    ' · ' +
+    fmt(results.length) +
+    '</h3>' +
+    countGuide() +
+    (archiveNotice()
+      ? btn('export', ic('files') + t('下载通报', 'Export notices'))
+      : '<div class="two"><section><h3>' +
+        t('研究领域', 'Fields') +
+        group(
+          reader.topics.filter((x) => !x.parent).map((f) => [f.id, fieldLabel(f)]),
+          (id, k) => !!(reader.mask[id] & reader.names.get(k).bit),
+        ) +
+        '</section><section><h3>' +
+        t('影响范围', 'Impact') +
+        '</h3>' +
+        group(
+          ['core', 'potential', 'material', 'limited', 'scope', 'unknown', 'history', 'none'].map((k) => [
+            k,
+            impactLabel(k),
+          ]),
+          (id, k) => currentClaims(id).some((c) => c.impact === k),
+        ) +
+        '</section></div>' +
+        btn('export', ic('files') + t('下载当前结果', 'Export current results')))
+  );
+}
+function rulesPanel() {
+  return (
+    '<div class="steps"><h3>' +
+    t('只判断同篇、同版、同一主张', 'One work, version and claim at a time') +
+    '</h3><p>' +
+    t(
+      '重大须有仍有效的直接原件确认主要结果发生反转、实质改变或失去支持。撤稿登记、版本变化与热度均不能单独触发。证据等级描述具体陈述的依据，不评人。',
+      'Major requires current direct evidence that the main claim reversed, changed materially or lost support. A retraction, revision or popularity cannot qualify alone. Levels describe evidence for a claim, never people.',
+    ) +
+    '</p><p>' +
+    t(
+      'A 原件明示。B 有具体版本或公开答复。C 仅有索引定位。D 为未核线索，不进公开库。作者回应和局部说明不自动消除其他疑问。',
+      'A direct statement. B specific revision or reply. C index link only. D unverified lead, excluded here. A reply cannot resolve separate concerns.',
+    ) +
+    '</p><p>' +
+    t(
+      '待核区分可能影响与影响不明。澄清保留原质疑。更新区优先列实质修订，再列局部更正。纯格式调整、题录与背景研究仅见全部论文。机构通报单独查看。',
+      'Pending separates potential and unknown impact. Clarifications retain the question. Updates prioritise material revisions above local corrections. Formatting histories, citations and background are available in All papers. Standalone notices are separate.',
+    ) +
+    '</p><p>' +
+    t(
+      '仅有 C 级定位、题录及简单版本记录不进四栏，查看全部可查。领域按题名用词及限定的会议或期刊范围多标签归类。未分类表示依据不足。每篇原件旁可查依据。命中多栏时查看全部仅计一次。',
+      'Index links alone, citations and formatting histories are available in All papers. Fields use title terms and a limited venue mapping. Unclassified means insufficient evidence. Sources show the rules that matched. All papers counts each work once.',
+    ) +
+    '</p>' +
+    btn('about', t('来源与覆盖', 'Sources and coverage')) +
+    '</div>'
+  );
+}
+function remember() {
+  returnPoint = {
+    state: { ...state },
+    page,
+    expanded,
+    y: window.scrollY,
+    focus: modal.open && pop === 'fields' ? 'fields' : document.activeElement?.dataset.act || '',
+    detail: modal.open && pop === 'detail' ? active : null,
+    offset: modal.scrollTop,
+    prior: returnPoint,
+    selected: [...basket],
+  };
+}
+function restore() {
+  if (!returnPoint) return;
+  const p = returnPoint;
+  returnPoint = p.prior;
+  modal.close();
+  Object.assign(state, p.state);
+  page = p.page;
+  expanded = p.expanded;
+  basket.clear();
+  for (const [id, x] of p.selected) basket.set(id, x);
+  search(false);
+  window.scrollTo(0, p.y);
+  if (p.detail != null) {
+    show('detail', p.detail);
+    modal.scrollTop = p.offset;
+  }
+  document.querySelector('[data-act="' + CSS.escape(p.focus) + '"]')?.focus({ preventScroll: true });
+}
+function switchBand(k, id) {
+  remember();
+  if (id != null) {
+    const reset = releasesFor(id, k);
+    if (reset.length) {
+      for (const f of reset) state[f] = '';
+      match();
+    }
+  }
+  state.tab = k;
+  page = 0;
+  expanded = null;
+  basket.clear();
+  project();
+  if (id != null) {
+    const i = results.findIndex((x) => x.id === id);
+    if (i >= 0) {
+      page = Math.floor(i / 10);
+      expanded = id;
+    }
+  }
+  header();
+  render();
+  const focus = id != null ? $('#source-' + id) : document.querySelector('[data-act="band:' + k + '"]');
+  focus?.focus({ preventScroll: true });
+  if (id != null) focus?.scrollIntoView({ block: 'center' });
+  else window.scrollTo(0, 0);
+}
+function openEvidence(id) {
+  const close = expanded === id;
+  expanded = close ? null : id;
+  render();
+  const el = document.querySelector('[data-act="source:' + id + '"]');
+  el?.focus({ preventScroll: true });
+  if (!close) {
+    const block = $('#source-' + id);
+    if (compareNarrow.matches || block?.getBoundingClientRect().top < 0)
+      block?.scrollIntoView({ block: 'nearest' });
+  } else el?.scrollIntoView({ block: 'nearest' });
+}
+function extraAction(key, arg, i, id) {
+  switch (key) {
+    case 'tools':
+    case 'resultsMenu':
+    case 'filters':
+    case 'rules':
+    case 'theme':
+    case 'statistics':
+      show(key);
+      break;
+    case 'fields':
+      fieldsDraft = state.fields.slice();
+      howDraft = state.how;
+      fieldSearch = '';
+      pickerCounts = Object.fromEntries(
+        reader.topics.map((f) => [f.id, universe.reduce((n, x) => n + !!(reader.mask[x.id] & f.bit), 0)]),
+      );
+      show('fields');
+      break;
+    case 'fieldSuggestion':
+      remember();
+      state.fields = [arg];
+      state.q = '';
+      state.how = 'any';
+      search();
+      break;
+    case 'resetFields':
+      fieldsDraft = [];
+      howDraft = 'any';
+      fieldSearch = '';
+      redraw();
+      break;
+    case 'drop':
+      fieldsDraft = fieldsDraft.filter((x) => x !== arg);
+      updateDraft(true);
+      break;
+    case 'applyFields':
+      remember();
+      modal.close();
+      state.fields = fieldsDraft.slice();
+      state.how = howDraft;
+      state.q = $('#q').value.trim();
+      search();
+      break;
+    case 'student':
+      modal.close();
+      student = !student;
+      basket.clear();
+      header();
+      render();
+      break;
+    case 'studentPaper':
+      student = true;
+      header();
+      render();
+      startWork('interview', id);
+      break;
+    case 'reports':
+      remember();
+      go({ kind: 'institution', tab: 'all' });
+      break;
+    case 'band':
+      switchBand(arg);
+      break;
+    case 'sibling':
+      switchBand(i, id);
+      break;
+    case 'source':
+      openEvidence(id);
+      break;
+    case 'restore':
+      restore();
+      break;
+    default:
+      return false;
+  }
+  return true;
+}
+modal.addEventListener('input', (e) => {
+  if (e.target.id === 'fieldQuery') {
+    fieldSearch = e.target.value;
+    $('.fieldList').innerHTML = fieldList();
+  }
+});
+modal.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.dataset.field) {
+    fieldsDraft = fieldsDraft.filter((k) => k !== el.dataset.field);
+    if (el.checked) fieldsDraft.push(el.dataset.field);
+    updateDraft();
+  }
+  if (el.name === 'logic') {
+    howDraft = el.value;
+    updateDraft();
+  }
+});
+compareNarrow.addEventListener('change', () => {
+  if (reader) render();
+});
+document.addEventListener('keydown', (e) => {
+  if (modal.open) return;
+  if (e.key === 'Escape' && expanded !== null) openEvidence(expanded);
+  if (e.target.matches('.tab') && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+    e.preventDefault();
+    const k = reader.tabs.indexOf(e.target.dataset.act.split(':')[1]);
+    switchBand(reader.tabs[(k + (e.key === 'ArrowLeft' ? 3 : 1)) % 4]);
+  }
+});
+
+function suggestModes() {
+  const term = normal($('#q').value),
+    f = reader.topics.find((x) => [x.z, x.e, ...x.alias.split('|')].some((a) => normal(a) === term));
+  $('#guides').innerHTML =
+    (f ? btn('fieldSuggestion:' + f.id, ic('sort') + esc(fieldLabel(f))) : '') +
+    ['archive', 'authors', 'institutions', 'papers', 'evidence']
+      .map((key) => btn('find:' + key, tr(modes[key]), '', pressed(state.lookup === key)))
+      .join('');
+}
+$('#q').addEventListener('focus', suggestModes);
+$('#q').addEventListener('input', suggestModes);
+$('#q').addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') $('#guides').innerHTML = '';
+});
+document.addEventListener('focusin', (e) => {
+  if (!e.target.closest('#guides,#search')) $('#guides').innerHTML = '';
+});
+
 expandIndex('records')
   .then((d) => {
     data = d;
@@ -2246,13 +6821,13 @@ expandIndex('records')
       .sort()
       .reverse();
     venues = [...new Set(rows.map((r) => r.v))].sort();
-    terrain();
+    reader = createReader(fieldConfig, reviewConfig, rows);
     search();
     $('main').hidden = false;
   })
   .catch((e) => {
     $('#header').textContent =
-      '无法打开题录，请使用支持 DecompressionStream 的新版浏览器。 · Unable to open this index. Use a browser with DecompressionStream support.';
+      '来源暂不可用，无法统计。请检查文件完整性和浏览器解压支持。 · Source unavailable. Counts cannot be calculated. Check the file and browser support.';
     throw e;
   });
 </script></body></html>
